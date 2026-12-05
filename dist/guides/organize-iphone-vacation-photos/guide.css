@@ -66,3 +66,4 @@ footer p { max-width: 59ch; }
   .shore { object-position: 13% center; }
 }
 @media (max-width: 29rem) { header nav a:first-child { display: none; } }
+.stores { display: grid; gap: .6rem; justify-items: center; font-size: .9rem; }
