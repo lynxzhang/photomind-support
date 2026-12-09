@@ -3,14 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How to find family photos and videos on iPhone and pick a favorite | PhotoMind</title>
-  <meta name="description" content="Search your iPhone for “kids riding bikes” in PhotoMind. Find photos and a video from the ride, then compare similar shots before deciding what to keep.">
+  <title>Search iPhone photos and videos by scene, then compare similar shots | PhotoMind</title>
+  <meta name="description" content="See how PhotoMind finds photos and videos for “kids riding bikes.” Follow the iPhone screenshots from Find to Compare Photos and choose the shot to keep.">
   <link rel="canonical" href="https://lynxzhang.github.io/photomind-support/guides/find-family-photos-and-videos-on-iphone/">
   <meta property="og:url" content="https://lynxzhang.github.io/photomind-support/guides/find-family-photos-and-videos-on-iphone/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="How to find family photos and videos on iPhone and pick a favorite">
-  <meta property="og:description" content="Search your iPhone for “kids riding bikes” in PhotoMind. Find photos and a video from the ride, then compare similar shots before deciding what to keep.">
+  <meta property="og:title" content="Search iPhone photos and videos by scene, then compare similar shots">
+  <meta property="og:description" content="See how PhotoMind finds photos and videos for “kids riding bikes.” Follow the iPhone screenshots from Find to Compare Photos and choose the shot to keep.">
   <meta property="og:image" content="https://lynxzhang.github.io/photomind-support/guides/find-family-photos-and-videos-on-iphone/ride.webp">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Search iPhone photos and videos by scene, then compare similar shots",
+      "description": "See how PhotoMind finds photos and videos for “kids riding bikes.” Follow the iPhone screenshots from Find to Compare Photos and choose the shot to keep.",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://lynxzhang.github.io/photomind-support/guides/find-family-photos-and-videos-on-iphone/",
+      "author": { "@type": "Organization", "name": "PhotoMind", "url": "https://lynxzhang.github.io/photomind-support/" },
+      "about": { "@type": "SoftwareApplication", "@id": "https://lynxzhang.github.io/photomind-support/#app", "name": "PhotoMind: Photo Cleaner" },
+      "image": [
+        "https://lynxzhang.github.io/photomind-support/guides/find-family-photos-and-videos-on-iphone/search.webp",
+        "https://lynxzhang.github.io/photomind-support/guides/find-family-photos-and-videos-on-iphone/clip.webp",
+        "https://lynxzhang.github.io/photomind-support/guides/find-family-photos-and-videos-on-iphone/shortcut.webp",
+        "https://lynxzhang.github.io/photomind-support/guides/find-family-photos-and-videos-on-iphone/scoped.webp",
+        "https://lynxzhang.github.io/photomind-support/guides/find-family-photos-and-videos-on-iphone/reason.webp"
+      ]
+    }
+  </script>
   <link rel="icon" href="../organize-iphone-vacation-photos/icon.png">
   <link rel="preload" href="../organize-iphone-vacation-photos/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../organize-iphone-vacation-photos/guide.css">
@@ -20,7 +39,7 @@
     .hero {background:#293125}
     .shore {left:49%;width:51%;object-fit:cover}
     .hero::after {display:none}
-    .hero h1 {font-size:clamp(3.6rem,5.45vw,5.65rem)}
+    .hero h1 {max-width:42%;font-size:clamp(3rem,5vw,5rem);line-height:1.02}
     .hero .lead {max-width:min(38vw,25rem)}
   }
   @media(max-width:46rem) {
@@ -29,12 +48,14 @@
     .hero::after {display:none}
     .hero .wrap {padding:1.5rem 0}
   }
+  .step-links {display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; padding:1rem 0; border-bottom:1px solid var(--line)}
+  .step-links a {text-decoration:underline}
   </style>
 </head>
 <body>
   <a class="skip" href="#walkthrough">Skip to the steps</a>
   <header class="wrap">
-    <a class="brand" href="../../en.html"><img src="../organize-iphone-vacation-photos/icon.png" width="36" height="36" alt="">PhotoMind</a>
+    <a class="brand" href="../../"><img src="../organize-iphone-vacation-photos/icon.png" width="36" height="36" alt="">PhotoMind</a>
     <nav aria-label="PhotoMind">
       <a href="../../en.html">Support</a>
       <a class="get" href="https://apps.apple.com/us/app/photomind-photo-cleaner/id6813139494?pt=120380823&amp;ct=family_guide_en&amp;mt=8">Get PhotoMind</a>
@@ -44,47 +65,52 @@
     <section class="hero" aria-labelledby="title">
       <img class="shore" src="ride.webp" width="1280" height="720" alt="A child in a yellow coat rides through fallen leaves." fetchpriority="high">
       <div class="wrap">
-        <p class="eyebrow">Family photos on iPhone</p>
-        <h1 id="title">Find the bike ride.<br>Pick one for Grandma.</h1>
-        <p class="lead">You remember the yellow coat and the leaves. Which weekend was it? Search your photos and videos together in PhotoMind, then compare the stills to choose one to send.</p>
+        <p class="eyebrow">PhotoMind on iPhone</p>
+        <h1 id="title">Search photos and videos by scene. Compare similar shots.</h1>
+        <p class="lead">You remember the yellow coat, but which weekend was the bike ride? In PhotoMind, search for “kids riding bikes.” Play the clip, then open a photo from the results to compare the shots and pick one for Grandma.</p>
       </div>
     </section>
     <article id="walkthrough" class="wrap" aria-label="Find and compare family photos">
-      <section class="step">
+      <nav class="step-links" aria-label="Walkthrough steps">
+        <a href="#search-photos-and-videos">Find the ride</a>
+        <a href="#open-compare-photos">Open Compare Photos</a>
+        <a href="#choose-a-keeper">Choose a keeper</a>
+      </nav>
+      <section class="step" id="search-photos-and-videos">
         <div class="words"><p class="eyebrow">Search</p>
-          <h2>Describe the ride.</h2>
+          <h2>Search your photos and videos together.</h2>
           <p>In <strong>PhotoMind: Photo Cleaner</strong>, allow access to the pictures and clips you want to search. Give the app time to analyze them on your iPhone.</p>
           <p>Tap <strong>Search</strong> on the home screen. Type <strong>“kids riding bikes”</strong> in Find. In our sample, all eight results show the yellow coat. Seven are photos. The thumbnail marked <strong>0:06</strong> is the clip. If your own ride is missing, try “child on a bicycle” and check that PhotoMind has access to that part of your library.</p>
         </div>
-        <figure><a class="panel" href="search.webp"><img src="search.webp" width="603" height="1311" alt="Results for “kids riding bikes” with still photos and a clip of a child cycling through leaves." loading="lazy"></a><figcaption><a href="search.webp">Open the search results</a></figcaption></figure>
+        <figure><a class="panel" href="search.webp"><img src="search.webp" width="603" height="1311" alt="Results for “kids riding bikes” with still photos and a clip of a child cycling through leaves." loading="lazy"></a><figcaption>Find shows seven stills and one video marked 0:06. <a href="search.webp">Open the search results</a></figcaption></figure>
       </section>
-      <section class="step">
+      <section class="step" id="preview-video">
         <div class="words"><p class="eyebrow">Video</p>
           <h2>Watch the moment again.</h2>
           <p>Open the video thumbnail in the results. Play the clip to see the wheel cut through the leaves. A video match comes from sampled frames, so a brief action can be missed. You can scrub to check the rest of the ride.</p>
         </div>
-        <figure><a class="panel" href="clip.webp"><img src="clip.webp" width="603" height="1311" alt="The cycling clip opened from the family search results in PhotoMind." loading="lazy"></a><figcaption><a href="clip.webp">Open the video preview</a></figcaption></figure>
+        <figure><a class="panel" href="clip.webp"><img src="clip.webp" width="603" height="1311" alt="The cycling clip opened from the family search results in PhotoMind." loading="lazy"></a><figcaption>The six-second clip opens from the same results. <a href="clip.webp">Open the video preview</a></figcaption></figure>
       </section>
-      <section class="step">
+      <section class="step" id="open-compare-photos">
         <div class="words"><p class="eyebrow">From your results</p>
-          <h2>Open the shots from this moment.</h2>
+          <h2>Open Compare Photos from a still.</h2>
           <p>After watching the clip, go back to the results and open a still of the rider. We tapped the heart to mark this photo as a favorite.</p><p>In PhotoMind 1.3.9 or later, tap <strong>Compare Photos</strong> at the top of the preview. The button appears if the photo belongs to a group of similar shots. If you don’t see it, let analysis finish or try another photo.</p>
         </div>
-        <figure><a class="panel" href="shortcut.webp"><img src="shortcut.webp" width="603" height="1311" alt="Preview of the rider opened from search, with Compare Photos at the top." loading="lazy"></a><figcaption><a href="shortcut.webp">See where to tap Compare Photos</a></figcaption></figure>
+        <figure><a class="panel" href="shortcut.webp"><img src="shortcut.webp" width="603" height="1311" alt="Preview of the rider opened from search, with Compare Photos at the top." loading="lazy"></a><figcaption>Compare Photos appears above the selected still. <a href="shortcut.webp">See where to tap Compare Photos</a></figcaption></figure>
       </section>
-      <section class="step">
+      <section class="step" id="compare-similar-photos">
         <div class="words"><p class="eyebrow">Compare</p>
-          <h2>Choose one for Grandma.</h2>
+          <h2>Compare the similar photos.</h2>
           <p>You’re looking at the group containing the photo you opened. Tap the image marked <strong>Best Result</strong> to open it at full size and swipe to compare. Look at the rider’s expression and how much of the front wheel you can see.</p><p>A red check selects a photo for deletion. Clear the check to keep it, or tap <strong>Keep All</strong> in the group.</p>
         </div>
-        <figure><a class="panel" href="scoped.webp"><img src="scoped.webp" width="603" height="1311" alt="The similar shots of the rider in one group, with the suggested keeper marked Best Result." loading="lazy"></a><figcaption><a href="scoped.webp">View this group of similar photos</a></figcaption></figure>
+        <figure><a class="panel" href="scoped.webp"><img src="scoped.webp" width="603" height="1311" alt="The similar shots of the rider in one group, with the suggested keeper marked Best Result." loading="lazy"></a><figcaption>Best Result marks the suggested keeper. The red check marks the other shot for deletion. <a href="scoped.webp">View this group of similar photos</a></figcaption></figure>
       </section>
-      <section class="step">
+      <section class="step" id="choose-a-keeper">
         <div class="words"><p class="eyebrow">The suggested keeper</p>
-          <h2>See why it stood out.</h2>
+          <h2>Choose the photo to keep.</h2>
           <p>Here the badge says <strong>Best Result · Favorite</strong>. PhotoMind suggests keeping the shot we marked with a heart. When PhotoMind finds a specific reason for its pick, it appears beside <strong>Best Result</strong> in the large preview. Sometimes the badge appears on its own. You can always choose a different shot.</p><p>Use the back arrow to return through the group and the original photo. Your search is still there.</p>
         </div>
-        <figure><a class="panel" href="reason.webp"><img src="reason.webp" width="603" height="1311" alt="The rider’s photo marked Best Result · Favorite." loading="lazy"></a><figcaption><a href="reason.webp">View the suggested keeper at full size</a></figcaption></figure>
+        <figure><a class="panel" href="reason.webp"><img src="reason.webp" width="603" height="1311" alt="The rider’s photo marked Best Result · Favorite." loading="lazy"></a><figcaption>The full-size preview shows why this shot was suggested: Favorite. <a href="reason.webp">View the suggested keeper at full size</a></figcaption></figure>
       </section>
       <aside><h3>Before you delete</h3><p>Review the checked photos in this group before confirming a deletion in Photos. With iCloud Photos enabled, deletions sync across your devices. You can leave without deleting anything.</p></aside>
       <aside><h3>Looking for a different memory?</h3><p><a href="../organize-iphone-vacation-photos/">Find a beach sunset and compare vacation photos on iPhone.</a></p></aside>

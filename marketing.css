@@ -129,21 +129,34 @@ main {
   font-size: 0.875rem;
   color: #405c54;
 }
-.demo {
+.scene-hero {
+  grid-template-columns: 1.05fr 1fr;
+}
+.scene-hero h1 {
+  font-size: clamp(2.35rem, 4.2vw, 3.65rem);
+}
+.scene-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.65rem, 2vw, 1.5rem);
+  width: min(100%, 28rem);
+  justify-self: center;
+}
+.scene-screens figure {
   margin: 0;
+}
+.scene-screens a {
+  display: grid;
+  gap: 0.65rem;
   text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
-.demo img {
-  width: min(240px, 100%);
-  height: auto;
-  border-radius: 25px;
-  border: 5px solid #203d35;
-  box-shadow: 0 12px 28px #15291b23;
-}
-.demo figcaption {
-  font-size: 0.78rem;
-  color: #405c54;
-  margin-top: 0.7rem;
+.scene-screens img {
+  display: block;
+  width: 100%;
+  border: 1px solid #c4d1c7;
+  border-radius: 7% / 3.25%;
 }
 .cards {
   display: grid;
@@ -268,9 +281,6 @@ summary {
   }
   section {
     margin: 2.2rem 0;
-  }
-  .demo img {
-    width: min(205px, 100%);
   }
   .languages {
     columns: 1;
