@@ -27,6 +27,7 @@ h1,h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; line-
 h1 { font-size: clamp(4rem, 7.4vw, 7.5rem); line-height: .94; }
 h2 { font-size: clamp(2.8rem, 4vw, 4.1rem);  }
 .lead { max-width: min(24rem, 42%); font-size: 1.12rem; margin: 1.4rem 0 0; }
+.related-guide { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .step { display: grid; grid-template-columns: 1fr 1.07fr; align-items: center; column-gap: 9%; padding: 3.4rem 0; }
 .step + .step { border-top: 1px solid var(--line); }
 .words { max-width: 28rem; font-size: 1.08rem; }
