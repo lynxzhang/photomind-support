@@ -355,3 +355,27 @@ summary {
   .cta:hover { background: #b7f6df; }
   a:focus-visible, summary:focus-visible { outline-color: #ffc36d; }
 }
+
+/* Paired, full-resolution screenshots stay legible in a single column on small phones. */
+.side-by-side {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 17rem));
+  justify-content: center;
+  gap: 1rem 2rem;
+  margin: 1.5rem 0;
+}
+.side-by-side .guide-shot { margin: 0; }
+.translations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin: 1rem 0 2rem;
+}
+.translations a { padding-block: .35rem; }
+.article:lang(de) { hyphens: auto; }
+.article:lang(ja) h1, .article:lang(zh-Hans) h1 { line-height: 1.28; letter-spacing: normal; }
+.article li + li { margin-top: .5rem; }
+.article [id] { scroll-margin-top: 1rem; }
+@media (max-width: 34rem) {
+  .side-by-side { grid-template-columns: minmax(0, 17rem); }
+}
