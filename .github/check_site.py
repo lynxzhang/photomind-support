@@ -1,7 +1,7 @@
 """Run 'python3 .github/check_site.py' from any directory before publishing Pages."""
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import parse_qs, urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit, urldefrag
 from xml.etree import ElementTree
 import re
 
@@ -10,6 +10,12 @@ BASE = 'https://lynxzhang.github.io/photomind-support/'
 LANGUAGES = 'ar de en es fr he id it ja ko pl pt-BR ro ru th tr vi zh-Hans zh-Hant'.split()
 ALTERNATES = {lang: BASE + lang + '.html' for lang in LANGUAGES}
 ALTERNATES['x-default'] = ALTERNATES['en']
+STORES = {'en': 'us', 'zh-Hans': 'cn', 'ja': 'jp', 'de': 'de'}
+GROUPS = {}
+for slug in ('ai-photo-search/', 'guides/find-family-photos-and-videos-on-iphone/'):
+    versions = {lang: BASE + slug + ('' if lang == 'en' else lang.lower() + '/') for lang in STORES}
+    for lang, url in versions.items():
+        GROUPS[url] = (lang, {**versions, 'x-default': versions['en']})
 
 
 class Page(HTMLParser):
@@ -21,9 +27,16 @@ class Page(HTMLParser):
         self.links = set()
         self.images = set()
         self.headings = 0
+        self.ids = set()
+        self.fragments = set()
+        self.lang = None
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        if tag == 'html':
+            self.lang = attr.get('lang')
+        if 'id' in attr:
+            self.ids.add(attr['id'])
         if tag == 'link' and attr.get('rel') == 'canonical':
             self.canonical.append(attr['href'])
         if tag == 'link' and attr.get('hreflang'):
@@ -32,7 +45,10 @@ class Page(HTMLParser):
             link = urlsplit(attr['href'])
             if link.hostname == 'apps.apple.com':
                 self.stores.append(link)
-            self.links.add(attr['href'].split('#')[0])
+            dest, fragment = urldefrag(attr['href'])
+            self.links.add(dest)
+            if fragment:
+                self.fragments.add((dest, fragment))
         if tag == 'img':
             self.images.add(attr['src'])
             assert 'alt' in attr, attr['src']
@@ -43,7 +59,8 @@ class Page(HTMLParser):
 def check():
     pages = [item.text for item in ElementTree.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
     assert len(set(pages)) == len(pages) and set(ALTERNATES.values()) <= set(pages)
-    paths, campaigns = {}, {}
+    assert GROUPS.keys() <= set(pages)
+    paths, campaigns, anchors, references = {}, {}, {}, []
     links = 0
     for url in pages:
         assert url.startswith(BASE), url
@@ -53,6 +70,12 @@ def check():
         assert page.canonical == [url] and page.headings == 1, url
         if url in ALTERNATES.values():
             assert sorted(page.alternates) == sorted(ALTERNATES.items()), url
+        if url in GROUPS:
+            lang, expected = GROUPS[url]
+            assert page.lang == lang and sorted(page.alternates) == sorted(expected.items()), url
+            assert page.stores and page.stores[0].path.startswith('/' + STORES[lang] + '/'), url
+        anchors[url] = page.ids
+        references.extend((url, urljoin(url, dest), frag) for dest, frag in page.fragments)
         paths[url] = {urljoin(url, dest) for dest in page.links}
         for image in page.images:
             target = urljoin(url, image)
@@ -76,6 +99,9 @@ def check():
         assert len(codes) <= 1, (url, codes)
         if url.endswith('/') or url == BASE + 'support-mac.html':
             assert {'us','cn'} <= {link.path.split('/')[1] for link in page.stores}, url
+    for origin, dest, fragment in references:
+        if dest.startswith(BASE):
+            assert fragment in anchors.get(dest, set()), (origin, dest, fragment)
     reachable, todo = set(), [BASE]
     while todo:
         current = todo.pop()
