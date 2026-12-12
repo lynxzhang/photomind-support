@@ -1,0 +1,91 @@
+"""Run 'python3 .github/check_site.py' from any directory before publishing Pages."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qs, urljoin, urlsplit
+from xml.etree import ElementTree
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = 'https://lynxzhang.github.io/photomind-support/'
+LANGUAGES = 'ar de en es fr he id it ja ko pl pt-BR ro ru th tr vi zh-Hans zh-Hant'.split()
+ALTERNATES = {lang: BASE + lang + '.html' for lang in LANGUAGES}
+ALTERNATES['x-default'] = ALTERNATES['en']
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonical = []
+        self.alternates = []
+        self.stores = []
+        self.links = set()
+        self.images = set()
+        self.headings = 0
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        if tag == 'link' and attr.get('rel') == 'canonical':
+            self.canonical.append(attr['href'])
+        if tag == 'link' and attr.get('hreflang'):
+            self.alternates.append((attr['hreflang'], attr['href']))
+        if tag == 'a' and 'href' in attr:
+            link = urlsplit(attr['href'])
+            if link.hostname == 'apps.apple.com':
+                self.stores.append(link)
+            self.links.add(attr['href'].split('#')[0])
+        if tag == 'img':
+            self.images.add(attr['src'])
+            assert 'alt' in attr, attr['src']
+        if tag == 'h1':
+            self.headings += 1
+
+
+def check():
+    pages = [item.text for item in ElementTree.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
+    assert len(set(pages)) == len(pages) and set(ALTERNATES.values()) <= set(pages)
+    paths, campaigns = {}, {}
+    links = 0
+    for url in pages:
+        assert url.startswith(BASE), url
+        src = ROOT / url[len(BASE):]
+        page = Page()
+        page.feed((src / 'index.html' if url.endswith('/') else src).read_text(encoding='utf8'))
+        assert page.canonical == [url] and page.headings == 1, url
+        if url in ALTERNATES.values():
+            assert sorted(page.alternates) == sorted(ALTERNATES.items()), url
+        paths[url] = {urljoin(url, dest) for dest in page.links}
+        for image in page.images:
+            target = urljoin(url, image)
+            if target.startswith(BASE):
+                assert (ROOT / target[len(BASE):]).is_file(), target
+        if '/guides/' in url and not url.endswith('/guides/'):
+            assert len(page.images) >= (2 if '/app-icon.png' in ' '.join(page.images) else 1), url
+        if url not in (BASE+'privacy.html', BASE+'privacy-mac.html'):
+            assert page.stores, url
+        codes = set()
+        for store in page.stores:
+            q = parse_qs(store.query)
+            assert store.scheme == 'https' and store.path.endswith('/id6813139494'), url
+            assert q.get('pt') == ['120380823'] and q.get('mt') in (['8'], ['12']), url
+            assert len(q.get('ct', [])) == 1, url
+            code = q['ct'][0]
+            assert re.fullmatch(r'[a-zA-Z0-9_-]{1,30}', code), (url, code)
+            assert campaigns.setdefault(code, url) == url, (code, url)
+            codes.add(code)
+            links += 1
+        assert len(codes) <= 1, (url, codes)
+        if url.endswith('/') or url == BASE + 'support-mac.html':
+            assert {'us','cn'} <= {link.path.split('/')[1] for link in page.stores}, url
+    reachable, todo = set(), [BASE]
+    while todo:
+        current = todo.pop()
+        if current in reachable:
+            continue
+        reachable.add(current)
+        todo.extend(paths[current] & paths.keys())
+    assert reachable == set(pages), set(pages) - reachable
+    print(f'{len(pages)} pages, {len(LANGUAGES)} languages, {links} store links, {len(campaigns)} campaigns checked.')
+
+
+if __name__ == '__main__':
+    check()

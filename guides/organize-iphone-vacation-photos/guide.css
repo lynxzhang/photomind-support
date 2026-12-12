@@ -66,5 +66,21 @@ footer p { max-width: 59ch; }
   .hero::after { background: linear-gradient(15deg, rgba(10,23,20,.91), rgba(12,23,20,.61) 57%, transparent 85%); }
   .shore { object-position: 13% center; }
 }
-@media (max-width: 29rem) { header nav a:first-child { display: none; } }
+@media (max-width: 29rem) { header nav > a:first-child { display: none; } }
 .stores { display: grid; gap: .6rem; justify-items: center; font-size: .9rem; }
+header .store-choice { display: grid; justify-items: center; gap: .25rem; }
+header .cn-store { font-size: .8rem; padding: .12rem 0; text-decoration: underline; }
+footer nav { flex-wrap: wrap; }
+@media (max-width: 25rem) {
+  .brand { font-size: 1.2rem; gap: .4rem; }
+  .brand img { width: 30px; height: 30px; }
+  .get { font-size: .9rem; padding: .6rem .8rem; }
+  header { flex-wrap: wrap; }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #edf4ef; --line: #405349; --pine: #9de0c8; }
+  body, .skip { background: #101a17; }
+  .get { color: #11291f; }
+  .download, .panel, .step + .step .panel { background: #1c332b; }
+  footer, figcaption { color: #bdcec5; }
+}
