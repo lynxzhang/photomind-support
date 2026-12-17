@@ -1,0 +1,4 @@
+quality,source_bytes,output_bytes,duration_seconds,width,height,fps,preview_seconds,preview_original_bytes,preview_output_bytes
+high,20556709,15151488,13.96,2560,1440,25.0,5.0,11421926,6374313
+medium,20556709,9274181,13.96,2560,1440,25.0,5.0,7467222,4510499
+low,20556709,3550757,13.96,2560,1440,25.0,5.0,7467222,1868710
