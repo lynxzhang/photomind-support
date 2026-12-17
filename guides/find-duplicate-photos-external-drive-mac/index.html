@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Find duplicate photos on external drives | PhotoMind for Mac</title>
+    <title>Compare an external drive with Apple Photos on Mac | PhotoMind</title>
     <meta
       name="description"
-      content="Check a Finder folder or external drive for duplicate photos, compare files with Apple Photos and protect your backup."
+      content="Check a Finder folder against Apple Photos without importing files. Separate exact duplicates from possible library matches and review removal options."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://lynxzhang.github.io/photomind-support/guides/find-duplicate-photos-external-drive-mac/" />
@@ -14,10 +14,10 @@
     <link rel="stylesheet" href="/photomind-support/marketing.css" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="PhotoMind" />
-    <meta property="og:title" content="Find duplicate photos on external drives | PhotoMind for Mac" />
+    <meta property="og:title" content="Compare an external drive with Apple Photos on Mac | PhotoMind" />
     <meta
       property="og:description"
-      content="Check a Finder folder or external drive for duplicate photos, compare files with Apple Photos and protect your backup."
+      content="Check a Finder folder against Apple Photos without importing files. Separate exact duplicates from possible library matches and review removal options."
     />
     <meta
       property="og:url"
@@ -29,24 +29,37 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "How to find duplicate photos on an external drive with a Mac",
-        "description": "Check a Finder folder or external drive for duplicate photos, compare files with Apple Photos and protect your backup.",
-        "mainEntityOfPage": "https://lynxzhang.github.io/photomind-support/guides/find-duplicate-photos-external-drive-mac/",
-        "author": {
-          "@type": "Organization",
-          "name": "PhotoMind"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "PhotoMind"
-        },
-        "image": "https://lynxzhang.github.io/photomind-support/guides/find-duplicate-photos-external-drive-mac/folders.jpg",
-        "dateModified": "2026-12-12"
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Compare an external drive with Apple Photos on Mac",
+  "description": "Check a Finder folder against Apple Photos without importing files. Separate exact duplicates from possible library matches and review removal options.",
+  "mainEntityOfPage": "https://lynxzhang.github.io/photomind-support/guides/find-duplicate-photos-external-drive-mac/",
+  "author": {
+    "@type": "Organization",
+    "name": "PhotoMind",
+    "url": "https://lynxzhang.github.io/photomind-support/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PhotoMind"
+  },
+  "image": "https://lynxzhang.github.io/photomind-support/guides/find-duplicate-photos-external-drive-mac/folders.jpg",
+  "dateModified": "2026-12-17",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://lynxzhang.github.io/photomind-support/guides/#guides"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "PhotoMind for Mac",
+    "operatingSystem": "macOS 14 or later",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://lynxzhang.github.io/photomind-support/support-mac.html",
+    "identifier": "6813139494"
+  }
+}
+  </script>
   <script defer src="/photomind-support/guide-metrics.js"></script>
 </head>
   <body>
@@ -70,10 +83,14 @@
     <main id="content" class="wrap">
       <article class="article">
         <p class="eyebrow"><a href="/photomind-support/guides/">MAC PHOTO GUIDES</a></p>
-        <h1>How to find duplicate photos on an external drive with a Mac</h1>
-        <p class="lead">Check a Finder folder or external drive for duplicate photos, compare files with Apple Photos and protect your backup.</p>
-        <p class="fine">PhotoMind guide · For macOS 14 and later. Keep a separate backup before you start.</p>
-        <p><strong>Can I check an external drive against my Mac Photos library without importing it?</strong> Yes. In PhotoMind for Mac, scan the Finder folder with Folders &amp; Drives, allow Photos access and check Likely in Photos. Start with a small folder and leave every file in place until you verify the matches.</p>
+        <h1>Compare an external drive with Apple Photos on Mac</h1>
+        <p class="lead">PhotoMind for Mac checks a folder or external drive against your Apple Photos library without importing it. Open Clean → Folders &amp; Drives, grant Photos access and inspect Likely in Photos. Verify the original before removing an external copy.</p>
+        <section id="which-match">
+          <h2>Which result answers your question?</h2>
+          <ul><li><strong>Is the same file on this drive twice?</strong> Start in Exact Duplicates. Compare both paths. An extra copy may be selected already.</li><li><strong>Did I already import this picture?</strong> Start in Likely in Photos. Compare the library image with the external file, including dimensions and edits.</li></ul>
+          <p>A small JPEG export and a high-resolution original can look alike. Keep the external original until you have verified a separate backup. <a href="/photomind-support/support-mac.html#en">Mac permissions and keyboard shortcuts</a>.</p>
+        </section>
+        <p class="fine">Official PhotoMind guide · Checked December 17, 2026 · For macOS 14 and later. Keep a separate backup before you start.</p>
         <section>
           <h2>Choose the right place to start</h2>
           <p>If all your photos are in Apple Photos, open its <a href="https://support.apple.com/en-ie/guide/photos/-pht5a3157c1d/mac">Duplicates collection</a> and review matches there. Use PhotoMind’s <strong>Folders &amp; Drives</strong> for files in Finder, including folders on an external disk.</p>
@@ -94,7 +111,7 @@
           <p>Review near duplicates and similar photos separately. A cropped export and an edited original can both be useful. Keep both if you cannot tell which file you need.</p>
         </section>
         <section>
-          <h2>Check whether a copy is in Apple Photos</h2>
+          <h2 id="library-match">Check whether a copy is in Apple Photos</h2>
           <p>Allow Photos access to compare against your library. In <strong>Likely in Photos</strong>, inspect the library image alongside the file. Compare dimensions and edits. A visual match alone cannot establish that the full original is safely backed up.</p>
         </section>
         <section>
