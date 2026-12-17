@@ -52,7 +52,7 @@
     "name": "PhotoMind"
   },
   "inLanguage": "en",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-18",
   "isPartOf": {
     "@id": "https://lynxzhang.github.io/photomind-support/guides/#guides"
   },
@@ -85,9 +85,9 @@
       <article class="article">
         <p class="eyebrow"><a href="/photomind-support/guides/">IPHONE PHOTO GUIDES</a></p>
         <h1>Preview video quality before compressing on iPhone</h1>
-        <p class="lead">PhotoMind lets you compare up to the first five seconds of an iPhone video for free before saving a smaller copy. In our example, the full clip went from 5.01 MB to 2.77 MB at Medium. Full compression requires Pro. For a free export, try iMovie.</p>
+        <p class="lead">PhotoMind lets you compare up to five seconds of an iPhone video for free before saving a smaller copy. In our example, the full clip went from 5.01 MB to 2.77 MB at Medium. Full compression requires Pro. For a free export, try iMovie.</p>
         <p class="fine source-note">Official PhotoMind guide · Checked December 17, 2026</p>
-        <p><a href="/photomind-support/guides/compress-video-iphone/#file-sizes">View the original and compressed frames</a>. The full file was about 45% smaller in this one test. A sample from the opening seconds cannot predict how a later fast-moving scene will look.</p>
+        <p><a href="/photomind-support/guides/compress-video-iphone/#file-sizes">View the original and compressed frames</a>. The full file was about 45% smaller in this one test. A short preview can miss fast motion elsewhere in the recording. <a href="#quality-levels">Compare all three quality settings on a higher-resolution copy</a>.</p>
         <section id="imovie">
           <h2>Make a smaller copy with iMovie</h2>
           <ol>
@@ -107,7 +107,7 @@
             <a href="comparison.jpg"><img src="comparison.jpg" alt="PhotoMind’s free comparison shows the same bike ride, with Original at 1.77 MB and Compressed selected at 1.09 MB." width="603" height="1311" loading="lazy" /></a>
             <figcaption>PhotoMind’s comparison screen in the iPhone simulator, showing the five-second clips from our <a href="#file-sizes">bike ride test</a>. <a href="comparison.jpg">View full screenshot</a></figcaption>
           </figure>
-          <p>The free preview uses up to the first five seconds and leaves your original in place. The sizes shown apply to that sample. <strong>Compressing the full video requires PhotoMind Pro.</strong> A video stored in iCloud may need to download first.</p>
+          <p>The free preview uses up to five seconds and leaves your original in place. If the opening sample does not shrink, PhotoMind can try the end of the clip. The sizes shown apply to that sample. <strong>Compressing the full video requires PhotoMind Pro.</strong> A video stored in iCloud may need to download first.</p>
         </section>
         <section id="file-sizes">
           <h2>One bike ride, before and after compression</h2>
@@ -132,6 +132,21 @@
             </tbody>
           </table>
           <p class="fine">We ran PhotoMind 1.3.11’s preview and compression code on a Mac using a silent <a href="https://www.pexels.com/video/little-boy-riding-bicycle-in-autumn-park-6209891/">bike ride clip from Pexels</a>. We tested the encoder directly. Sizes use decimal MB. Results vary by recording and device.</p>
+        </section>
+        <section id="quality-levels">
+          <h2>How much space do High, Medium and Low save?</h2>
+          <p>We ran a second test with a larger version of the same bike ride. The input was <strong>20.56 MB</strong> at 2560 × 1440. All three exports kept that resolution, 25 frames per second and the full 13.96 seconds. Medium fit under 10 MB and High did not.</p>
+          <table class="video-sizes">
+            <caption>Full exports from the 1440p file</caption>
+            <thead><tr><th scope="col">Quality</th><th scope="col">Output</th><th scope="col">Saved</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">High</th><td>15.15 MB</td><td>26.3%</td></tr>
+              <tr><th scope="row">Medium</th><td>9.27 MB</td><td>54.9%</td></tr>
+              <tr><th scope="row">Low</th><td>3.55 MB</td><td>82.7%</td></tr>
+            </tbody>
+          </table>
+          <p>At Medium, the five-second sample went from 7.47 MB to 4.51 MB. The complete file went from 20.56 MB to 9.27 MB. A preview helps you judge the picture. Use the full export to check an upload limit.</p>
+          <p class="fine">PhotoMind developer test · December 17, 2026 · Build 1.4.5 (111), iOS 26.5 Simulator. We ran the preview and export code on the silent H.264 <a href="https://www.pexels.com/video/little-boy-riding-bicycle-in-autumn-park-6209891/">Pexels clip 6209891</a>. Actual results vary with device, motion and audio. We calculated savings from bytes before rounding. <a href="bike-1440p-results.csv" download>Download the measurements (CSV)</a>.</p>
         </section>
         <section id="email">
           <h2>Will the video fit in an email?</h2>
