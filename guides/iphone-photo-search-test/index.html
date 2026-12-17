@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test an iPhone photo search app with sample files | PhotoMind</title>
+    <meta
+      name="description"
+      content="Try nine English photo searches, a duplicate pair and a video timestamp test with downloadable sample files. See PhotoMind’s results and limitations."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/" />
+    <link rel="icon" href="/photomind-support/app-icon.png" />
+    <link rel="stylesheet" href="/photomind-support/marketing.css" />
+    <meta name="apple-itunes-app" content="app-id=6813139494" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PhotoMind" />
+    <meta property="og:title" content="Test an iPhone photo search app with sample files | PhotoMind" />
+    <meta
+      property="og:description"
+      content="Try nine English photo searches, a duplicate pair and a video timestamp test with downloadable sample files. See PhotoMind’s results and limitations."
+    />
+    <meta
+      property="og:url"
+      content="https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/"
+    />
+    <meta
+      property="og:image"
+      content="https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/pm-family-beach-01.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Try a photo search app on a sample library",
+  "description": "Try nine English photo searches, a duplicate pair and a video timestamp test with downloadable sample files. See PhotoMind’s results and limitations.",
+  "mainEntityOfPage": "https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/",
+  "author": {
+    "@type": "Organization",
+    "name": "PhotoMind",
+    "url": "https://lynxzhang.github.io/photomind-support/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PhotoMind"
+  },
+  "inLanguage": "en",
+  "dateModified": "2026-12-17",
+  "isPartOf": {
+    "@id": "https://lynxzhang.github.io/photomind-support/guides/#guides"
+  },
+  "about": {
+    "@id": "https://lynxzhang.github.io/photomind-support/#app"
+  },
+  "image": "https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/pm-family-beach-01.jpg"
+}
+  </script>
+  <script defer src="/photomind-support/guide-metrics.js"></script>
+</head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top wrap">
+      <a class="brand" href="/photomind-support/"
+        ><img src="/photomind-support/app-icon.png" alt="" width="44" height="44" />PhotoMind</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="/photomind-support/photo-cleaner/">Cleanup</a
+        ><a href="/photomind-support/ai-photo-search/">AI search</a><a href="/photomind-support/guides/">Guides</a
+        ><a href="/photomind-support/en.html">Support</a>
+      </nav>
+      <span class="store-choice"><a
+        class="cta"
+        href="https://apps.apple.com/us/app/photomind-photo-cleaner/id6813139494?pt=120380823&amp;ct=seo_test_library_en&amp;mt=8"
+        >Get PhotoMind <span aria-hidden="true">↗</span></a
+      >
+            <a class="cn-store" href="https://apps.apple.com/cn/app/id6813139494?pt=120380823&amp;ct=seo_test_library_en&amp;mt=8" lang="zh-Hans">中国大陆 App Store</a></span>
+    </header>
+    <main id="content" class="wrap">
+      <article class="article">
+        <p class="eyebrow"><a href="/photomind-support/guides/">IPHONE PHOTO GUIDES</a></p>
+        <h1>Try a photo search app on a sample library</h1>
+        <p class="lead">Can an app find a blue boat without a filename hint? Will it mistake two smiles for the same photo? Try the same small library in any iPhone photo app before giving it access to your own pictures.</p>
+        <p><a href="photomind-samples.zip" download>Download the sample library (ZIP, 3.2 MB)</a> · <a href="photo-results.csv" download>Search results (CSV)</a> · <a href="sha256.txt">File checksums</a></p>
+        <p class="fine">Developer test · December 17, 2026 · Five distinct AI-generated demo photos, one exact copy and one silent video. No personal library required.</p>
+        <section id="start">
+          <h2>Start with the five different photos</h2>
+          <ol>
+            <li>In Files, tap the ZIP to unpack it. Select the five JPGs other than <strong>pm-dog-copy.jpg</strong>. Use Share to save them to Photos. Leave the extra copy and movie in Files for now.</li>
+            <li>In a photo search app that supports limited access, allow only those five photos. Wait for any model downloads and library preparation to finish.</li>
+            <li>Try the phrases below. To check offline behavior separately, <a href="../find-photos-by-description/#airplane-mode">repeat with Wi-Fi and cellular data off</a>. Keep the originals on your phone.</li>
+          </ol>
+        </section>
+        <section id="results">
+          <h2>What PhotoMind found in nine English searches</h2>
+          <p>“Blue boat on the sand” found the boat in <strong>pm-sunset.jpg</strong>. “Snowy mountains” brought back the same picture, but PhotoMind marked the results as close alternatives. There is no snowy mountain in the set.</p>
+          <table class="test-results">
+            <caption>First result from five local images</caption>
+            <thead><tr><th scope="col">Search</th><th scope="col">First photo</th><th scope="col">Result type</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">dog running through the waves</th><td>Dog</td><td>Match</td></tr>
+              <tr><th scope="row">blue boat on the sand</th><td>Boat</td><td>Match</td></tr>
+              <tr><th scope="row">two children by the water</th><td>Two kids</td><td>Match</td></tr>
+              <tr><th scope="row">girl building a sandcastle</th><td>Sandcastle A</td><td>Match</td></tr>
+              <tr><th scope="row">yellow bucket on a beach</th><td>Sandcastle B</td><td>Match</td></tr>
+              <tr><th scope="row">smiling child with a flower in her hair</th><td>Sandcastle B</td><td>Match</td></tr>
+              <tr><th scope="row">sunset over an island</th><td>Boat</td><td>Match</td></tr>
+              <tr><th scope="row">snowy mountains</th><td>Boat</td><td>Closest only</td></tr>
+              <tr><th scope="row">a birthday cake with candles</th><td>Sandcastle A</td><td>Closest only</td></tr>
+            </tbody>
+          </table>
+          <p class="fine">The result type describes the app’s confidence. It cannot tell you whether the scene is really there. Check the first photo yourself, especially if the result says “Closest only”.</p>
+        </section>
+        <section id="copies">
+          <h2>One exact duplicate and two different smiles</h2>
+          <div class="test-pair">
+            <figure><img src="pm-family-beach-01.jpg" width="1536" height="1024" loading="lazy" alt="A girl with a yellow flower in her hair smiles beside a sandcastle."><figcaption>Sandcastle A · 01</figcaption></figure>
+            <figure><img src="pm-family-beach-02.jpg" width="1536" height="1024" loading="lazy" alt="The girl has a wider smile and the sandcastle is slightly different."><figcaption>Sandcastle B · 02</figcaption></figure>
+          </div>
+          <p>Compare the smiles and the towers. These two files differ. A cleaner may group them as similar, but both could be worth keeping. <a href="../find-similar-photos-iphone/#family-check">Check which shots are selected before deleting</a>.</p>
+          <p>Now compare <strong>pm-dog.jpg</strong> and <strong>pm-dog-copy.jpg</strong> in Files. Their SHA-256 checksums match. Try <a href="../find-duplicate-photos-external-drive-mac/#which-match">a Mac folder scan</a> or import the second file on iPhone and grant the same photo access. Photos may skip a duplicate at import. Check that you actually have two copies before evaluating a cleanup app.</p>
+          <p>These are known file relationships. Grouping depends on the app, import method and version. You can finish the comparison without deleting anything.</p>
+        </section>
+        <section id="video">
+          <h2>Can it find the second a sign appears?</h2>
+          <p><a href="pm-sign.mov" download>Download the silent test clip (MOV, 124 KB)</a>. Save it to Photos, allow access and wait for text analysis. Search for <strong>PARKING</strong> in the video’s visible text.</p>
+          <p>The dog appears first. At 0:02 the picture switches to a boat with “PARKING B2” across the bottom. PhotoMind read that text at 0:02 and 0:03 and returned <strong>0:02</strong>. A short action between sampled frames can still be missed. <a href="../search-inside-iphone-videos/#test">How video search works</a>.</p>
+        </section>
+        <section id="method">
+          <h2>How we ran the check</h2>
+          <p>We ran PhotoMind’s search code from a 1.4.5 development build (111) in an iPhone 16 Pro simulator on iOS 26.5. The scene search used the local SigLIP 2 model, the same date on every record and empty text fields. The five JPEGs were the only candidates. The <a href="photo-results.csv">CSV</a> lists up to three results in order.</p>
+          <p>We tested the four-second video separately using frame extraction, text recognition and text ranking at its original 640 × 480 resolution and one frame per second. These are small component tests. They do not measure network traffic, performance on a phone or accuracy across a large library.</p>
+          <p>For a second check, use a different group of pictures where you know what should be missing. <a href="../apple-photos-vs-photo-cleaner/#choose">Compare photo apps by task</a>.</p>
+        </section>
+        <aside class="download">
+          <h2>Make room for what matters.</h2>
+          <p>Free to download, with optional PhotoMind Pro features.</p>
+          <span class="store-choice"><a
+            class="cta"
+            href="https://apps.apple.com/us/app/photomind-photo-cleaner/id6813139494?pt=120380823&amp;ct=seo_test_library_en&amp;mt=8"
+            >Download on the App Store <span aria-hidden="true">↗</span></a
+          >
+            <a class="cn-store" href="https://apps.apple.com/cn/app/id6813139494?pt=120380823&amp;ct=seo_test_library_en&amp;mt=8" lang="zh-Hans">中国大陆 App Store</a></span>
+        </aside>
+        <h2>Related guides</h2>
+        <div class="cards">
+          <a class="tile" href="/photomind-support/guides/find-family-photos-and-videos-on-iphone/"
+            ><strong>Find family photos and pick a favorite</strong
+            ><span>Illustrated walkthrough with real PhotoMind screenshots.</span
+            ><span aria-hidden="true">Explore →</span></a
+          >
+        </div>
+      </article>
+    </main>
+    <footer class="wrap foot">
+      <div>
+        <strong>PhotoMind</strong>
+        <p>Make room for what matters.</p>
+      </div>
+      <div>
+        <a href="/photomind-support/en.html">Support</a> · <a href="/photomind-support/zh-Hans.html" lang="zh-Hans">简体中文</a> ·
+        <a href="/photomind-support/privacy.html">Privacy policy</a> ·
+        <a href="/photomind-support/support-mac.html">Mac support</a> ·
+        <a href="/photomind-support/privacy-mac.html">Mac privacy</a>
+        <p>
+          <a href="/photomind-support/languages/">All support languages</a> ·
+          <a href="mailto:zhangxiang_0318@126.com">Contact</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
