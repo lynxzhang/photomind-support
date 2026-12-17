@@ -90,6 +90,11 @@
           <ul><li><strong>Is the same file on this drive twice?</strong> Start in Exact Duplicates. Compare both paths. An extra copy may be selected already.</li><li><strong>Did I already import this picture?</strong> Start in Likely in Photos. Compare the library image with the external file, including dimensions and edits.</li></ul>
           <p>A small JPEG export and a high-resolution original can look alike. Keep the external original until you have verified a separate backup. <a href="/photomind-support/support-mac.html#en">Mac permissions and keyboard shortcuts</a>.</p>
         </section>
+        <section id="folder-test">
+          <h2>Try a folder with one known duplicate</h2>
+          <p>Unzip <a href="/photomind-support/guides/iphone-photo-search-test/#copies">the sample library</a> in a temporary folder on your drive. The two dog files have matching bytes. The two sandcastle files do not. To check the pair independently on a Mac, open Terminal in that folder and run <code>shasum -a 256 pm-dog*.jpg</code>. The two lines should begin with the same checksum.</p>
+          <p>For a separate library check, import just the boat photo (pm-sunset.jpg) into Photos. Leave the dog files in Finder. Compare that folder to Photos and inspect the proposed match without removing files. <a href="https://overmacs.com/?p=photosweeper">PhotoSweeper</a> also works with external storage and Photos libraries.</p>
+        </section>
         <p class="fine">Official PhotoMind guide · Checked December 17, 2026 · For macOS 14 and later. Keep a separate backup before you start.</p>
         <section>
           <h2>Choose the right place to start</h2>

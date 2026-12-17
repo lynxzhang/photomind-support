@@ -3,7 +3,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit, urldefrag
 from xml.etree import ElementTree
+import csv
+import hashlib
 import json
+import zipfile
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +15,11 @@ LANGUAGES = 'ar de en es fr he id it ja ko pl pt-BR ro ru th tr vi zh-Hans zh-Ha
 ALTERNATES = {lang: BASE + lang + '.html' for lang in LANGUAGES}
 ALTERNATES['x-default'] = ALTERNATES['en']
 STORES = {'en': 'us', 'zh-Hans': 'cn', 'ja': 'jp', 'de': 'de'}
+# Editorial citations are separate from PhotoMind download buttons and campaigns.
+APP_SOURCES = {
+    'https://apps.apple.com/us/app/photoscope-best-photo-picker/id6474432385',
+    'https://apps.apple.com/us/app/findmmm-find-photos-videos/id6801284535',
+}
 GROUPS = {}
 for slug in ('ai-photo-search/', 'guides/find-family-photos-and-videos-on-iphone/',
              'guides/delete-duplicate-photos-iphone/'):
@@ -26,6 +34,7 @@ class Page(HTMLParser):
         self.canonical = []
         self.alternates = []
         self.stores = []
+        self.sources = set()
         self.links = set()
         self.images = set()
         self.headings = 0
@@ -45,7 +54,10 @@ class Page(HTMLParser):
             self.alternates.append((attr['hreflang'], attr['href']))
         if tag == 'a' and 'href' in attr:
             link = urlsplit(attr['href'])
-            if link.hostname == 'apps.apple.com':
+            if attr.get('class') == 'source-link':
+                assert attr['href'] in APP_SOURCES, attr['href']
+                self.sources.add(attr['href'])
+            elif link.hostname == 'apps.apple.com':
                 self.stores.append(link)
             dest, fragment = urldefrag(attr['href'])
             self.links.add(dest)
@@ -58,7 +70,31 @@ class Page(HTMLParser):
             self.headings += 1
 
 
+def check_samples():
+    folder = ROOT / 'guides/iphone-photo-search-test'
+    manifest = {name: digest for digest, name in
+                (line.split() for line in (folder / 'sha256.txt').read_text().splitlines())}
+    with zipfile.ZipFile(folder / 'photomind-samples.zip') as samples:
+        assert sorted(samples.namelist()) == sorted(manifest)
+        for name, digest in manifest.items():
+            assert Path(name).name == name
+            content = samples.read(name)
+            assert hashlib.sha256(content).hexdigest() == digest, name
+            if (folder / name).is_file():
+                assert (folder / name).read_bytes() == content, name
+    assert manifest['pm-dog.jpg'] == manifest['pm-dog-copy.jpg']
+    assert manifest['pm-family-beach-01.jpg'] != manifest['pm-family-beach-02.jpg']
+    markup = (folder / 'index.html').read_text()
+    with (folder / 'photo-results.csv').open() as f:
+        results = list(csv.DictReader(f))
+    assert len(results) == 9
+    for row in results:
+        assert row['query'] in markup and row['rank_1'] in manifest, row
+        assert all(row[k] in manifest for k in ('rank_2', 'rank_3') if row[k]), row
+
+
 def check():
+    check_samples()
     pages = [item.text for item in ElementTree.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
     assert len(set(pages)) == len(pages) and set(ALTERNATES.values()) <= set(pages)
     assert GROUPS.keys() <= set(pages)
@@ -70,6 +106,8 @@ def check():
         page = Page()
         markup = (src / 'index.html' if url.endswith('/') else src).read_text(encoding='utf8')
         page.feed(markup)
+        comparison = url == BASE + 'guides/apple-photos-vs-photo-cleaner/'
+        assert page.sources == (APP_SOURCES if comparison else set()), url
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', markup, re.S):
             data = json.loads(block)
             if 'mainEntityOfPage' in data:
@@ -110,6 +148,10 @@ def check():
         assert len(codes) <= 1, (url, codes)
         if url.endswith('/') or url == BASE + 'support-mac.html':
             assert {'us','cn'} <= {link.path.split('/')[1] for link in page.stores}, url
+    for origin, destinations in paths.items():
+        for dest in destinations:
+            if dest.startswith(BASE):
+                assert dest in paths or (ROOT / dest[len(BASE):]).is_file(), (origin, dest)
     for origin, dest, fragment in references:
         if dest.startswith(BASE):
             assert fragment in anchors.get(dest, set()), (origin, dest, fragment)

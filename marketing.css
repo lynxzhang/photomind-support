@@ -398,3 +398,30 @@ summary {
 @media (prefers-color-scheme: dark) {
   .example-list > div { border-color: #42554b; }
 }
+
+.test-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+.test-pair figure { margin: 0; }
+.test-pair img { width: 100%; height: auto; display: block; border-radius: .75rem; }
+.test-pair figcaption { margin-top: .5rem; font-size: .94rem; }
+.test-results {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.test-results caption { text-align: left; font-weight: 700; padding-bottom: .5rem; }
+.test-results th, .test-results td {
+  padding: .65rem .35rem;
+  border-bottom: 1px solid #a7b9b2;
+  vertical-align: top;
+}
+.test-results tbody th { font-weight: 500; }
+.test-results th:first-child { padding-left: 0; width: 48%; }
+@media (max-width: 30rem) {
+  .test-results { font-size: .875rem; }
+  .test-results th:first-child { width: 40%; }
+}
