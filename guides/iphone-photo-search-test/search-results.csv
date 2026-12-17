@@ -1,0 +1,10 @@
+query,fit,rank_1,rank_2,rank_3
+dog running through the waves,match,pm-dog.jpg,,
+blue boat on the sand,match,pm-sunset.jpg,,
+two children by the water,match,pm-beach.jpg,pm-family-beach-02.jpg,pm-family-beach-01.jpg
+girl building a sandcastle,match,pm-family-beach-01.jpg,pm-family-beach-02.jpg,
+yellow bucket on a beach,match,pm-family-beach-02.jpg,pm-family-beach-01.jpg,pm-beach.jpg
+smiling child with a flower in her hair,match,pm-family-beach-02.jpg,pm-family-beach-01.jpg,
+sunset over an island,match,pm-sunset.jpg,,
+snowy mountains,closest,pm-sunset.jpg,pm-beach.jpg,pm-dog.jpg
+a birthday cake with candles,closest,pm-family-beach-01.jpg,pm-family-beach-02.jpg,

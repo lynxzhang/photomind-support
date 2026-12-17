@@ -85,7 +85,9 @@ def check_samples():
     assert manifest['pm-dog.jpg'] == manifest['pm-dog-copy.jpg']
     assert manifest['pm-family-beach-01.jpg'] != manifest['pm-family-beach-02.jpg']
     markup = (folder / 'index.html').read_text()
-    with (folder / 'photo-results.csv').open() as f:
+    # Older links use photo-results.csv. Keep both downloads byte-identical.
+    assert (folder / 'photo-results.csv').read_bytes() == (folder / 'search-results.csv').read_bytes()
+    with (folder / 'search-results.csv').open() as f:
         results = list(csv.DictReader(f))
     assert len(results) == 9
     for row in results:

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Test an iPhone photo search app with sample files | PhotoMind</title>
+    <title>PhotoMind sample library for iPhone photo search | Download and results</title>
     <meta
       name="description"
       content="Try nine English photo searches, a duplicate pair and a video timestamp test with downloadable sample files. See PhotoMind’s results and limitations."
@@ -15,7 +15,7 @@
     <meta name="apple-itunes-app" content="app-id=6813139494" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="PhotoMind" />
-    <meta property="og:title" content="Test an iPhone photo search app with sample files | PhotoMind" />
+    <meta property="og:title" content="PhotoMind sample library for iPhone photo search | Download and results" />
     <meta
       property="og:description"
       content="Try nine English photo searches, a duplicate pair and a video timestamp test with downloadable sample files. See PhotoMind’s results and limitations."
@@ -33,7 +33,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Try a photo search app on a sample library",
+  "headline": "Test iPhone photo search with the PhotoMind sample library",
   "description": "Try nine English photo searches, a duplicate pair and a video timestamp test with downloadable sample files. See PhotoMind’s results and limitations.",
   "mainEntityOfPage": "https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/",
   "author": {
@@ -46,7 +46,7 @@
     "name": "PhotoMind"
   },
   "inLanguage": "en",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-18",
   "isPartOf": {
     "@id": "https://lynxzhang.github.io/photomind-support/guides/#guides"
   },
@@ -79,9 +79,9 @@
     <main id="content" class="wrap">
       <article class="article">
         <p class="eyebrow"><a href="/photomind-support/guides/">IPHONE PHOTO GUIDES</a></p>
-        <h1>Try a photo search app on a sample library</h1>
+        <h1>Test iPhone photo search with the PhotoMind sample library</h1>
         <p class="lead">Can an app find a blue boat without a filename hint? Will it mistake two smiles for the same photo? Try the same small library in any iPhone photo app before giving it access to your own pictures.</p>
-        <p><a href="photomind-samples.zip" download>Download the sample library (ZIP, 3.2 MB)</a> · <a href="photo-results.csv" download>Search results (CSV)</a> · <a href="sha256.txt">File checksums</a></p>
+        <p><a href="photomind-samples.zip" download>Download the sample library (ZIP, 3.2 MB)</a> · <a href="search-results.csv" download>search-results.csv</a> · <a href="sha256.txt">File checksums</a></p>
         <p class="fine">Developer test · December 17, 2026 · Five distinct AI-generated demo photos, one exact copy and one silent video. No personal library required.</p>
         <section id="start">
           <h2>Start with the five different photos</h2>
@@ -128,7 +128,7 @@
         </section>
         <section id="method">
           <h2>How we ran the check</h2>
-          <p>We ran PhotoMind’s search code from a 1.4.5 development build (111) in an iPhone 16 Pro simulator on iOS 26.5. The scene search used the local SigLIP 2 model, the same date on every record and empty text fields. The five JPEGs were the only candidates. The <a href="photo-results.csv">CSV</a> lists up to three results in order.</p>
+          <p>We ran PhotoMind’s search code from a 1.4.5 development build (111) in an iPhone 16 Pro simulator on iOS 26.5. The scene search used the local SigLIP 2 model, the same date on every record and empty text fields. The five JPEGs were the only candidates. The <a href="search-results.csv">search results CSV</a> lists up to three results in order.</p>
           <p>We tested the four-second video separately using frame extraction, text recognition and text ranking at its original 640 × 480 resolution and one frame per second. These are small component tests. They do not measure network traffic, performance on a phone or accuracy across a large library.</p>
           <p>For a second check, use a different group of pictures where you know what should be missing. <a href="../apple-photos-vs-photo-cleaner/#choose">Compare photo apps by task</a>.</p>
         </section>
