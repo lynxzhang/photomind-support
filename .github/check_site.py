@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit, urldefrag
 from xml.etree import ElementTree
+import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,7 +13,8 @@ ALTERNATES = {lang: BASE + lang + '.html' for lang in LANGUAGES}
 ALTERNATES['x-default'] = ALTERNATES['en']
 STORES = {'en': 'us', 'zh-Hans': 'cn', 'ja': 'jp', 'de': 'de'}
 GROUPS = {}
-for slug in ('ai-photo-search/', 'guides/find-family-photos-and-videos-on-iphone/'):
+for slug in ('ai-photo-search/', 'guides/find-family-photos-and-videos-on-iphone/',
+             'guides/delete-duplicate-photos-iphone/'):
     versions = {lang: BASE + slug + ('' if lang == 'en' else lang.lower() + '/') for lang in STORES}
     for lang, url in versions.items():
         GROUPS[url] = (lang, {**versions, 'x-default': versions['en']})
@@ -66,7 +68,16 @@ def check():
         assert url.startswith(BASE), url
         src = ROOT / url[len(BASE):]
         page = Page()
-        page.feed((src / 'index.html' if url.endswith('/') else src).read_text(encoding='utf8'))
+        markup = (src / 'index.html' if url.endswith('/') else src).read_text(encoding='utf8')
+        page.feed(markup)
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', markup, re.S):
+            data = json.loads(block)
+            if 'mainEntityOfPage' in data:
+                assert data['mainEntityOfPage'] == url, url
+            if 'inLanguage' in data:
+                assert data['inLanguage'] == page.lang, url
+            for part in data.get('hasPart', []):
+                assert part['url'] in pages, part
         assert page.canonical == [url] and page.headings == 1, url
         if url in ALTERNATES.values():
             assert sorted(page.alternates) == sorted(ALTERNATES.items()), url
@@ -102,6 +113,14 @@ def check():
     for origin, dest, fragment in references:
         if dest.startswith(BASE):
             assert fragment in anchors.get(dest, set()), (origin, dest, fragment)
+    # The home page and the support URL linked from the App Store both expose
+    # the examples directly, even with JavaScript disabled.
+    for slug in ('find-photos-by-description', 'delete-duplicate-photos-iphone',
+                 'find-similar-photos-iphone', 'search-inside-iphone-videos',
+                 'compress-video-iphone', 'organize-thousands-of-photos-iphone',
+                 'find-duplicate-photos-external-drive-mac'):
+        dest = BASE + 'guides/' + slug + '/'
+        assert dest in paths[BASE] and dest in paths[BASE + 'en.html'], dest
     reachable, todo = set(), [BASE]
     while todo:
         current = todo.pop()

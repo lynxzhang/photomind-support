@@ -379,3 +379,22 @@ summary {
 @media (max-width: 34rem) {
   .side-by-side { grid-template-columns: minmax(0, 17rem); }
 }
+
+.example-list { margin: 1rem 0; }
+.example-list > div {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 2fr;
+  gap: .4rem 2rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid #d5dfd6;
+}
+.example-list dt { font-weight: 650; }
+.example-list dd { margin: 0; }
+.article .source-note { margin: 1rem 0 1.6rem; }
+:target { scroll-margin-top: 1.5rem; }
+@media (max-width: 42rem) {
+  .example-list > div { grid-template-columns: 1fr; }
+}
+@media (prefers-color-scheme: dark) {
+  .example-list > div { border-color: #42554b; }
+}
