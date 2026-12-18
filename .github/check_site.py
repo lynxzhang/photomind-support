@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit, urldefrag
 from xml.etree import ElementTree
+import argparse
 import csv
 import hashlib
 import json
@@ -32,6 +33,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.canonical = []
+        self.robots = set()
         self.alternates = []
         self.stores = []
         self.sources = set()
@@ -44,6 +46,8 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        if tag == 'meta' and (attr.get('name') or '').lower() in ('robots', 'googlebot'):
+            self.robots.update(re.findall(r'[a-z]+', (attr.get('content') or '').lower()))
         if tag == 'html':
             self.lang = attr.get('lang')
         if 'id' in attr:
@@ -95,19 +99,23 @@ def check_samples():
         assert all(row[k] in manifest for k in ('rank_2', 'rank_3') if row[k]), row
 
 
-def check():
+def check(write_text_sitemap=False):
     check_samples()
-    pages = [item.text for item in ElementTree.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
+    root = ElementTree.parse(ROOT / 'sitemap.xml').getroot()
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    assert root.tag == ns + 'urlset'
+    pages = [item.findtext(ns + 'loc') for item in root.findall(ns + 'url')]
     assert len(set(pages)) == len(pages) and set(ALTERNATES.values()) <= set(pages)
     assert GROUPS.keys() <= set(pages)
     paths, campaigns, anchors, references = {}, {}, {}, []
     links = 0
     for url in pages:
-        assert url.startswith(BASE), url
+        assert url.startswith(BASE) and not re.search(r'[\s?#]', url), url
         src = ROOT / url[len(BASE):]
         page = Page()
         markup = (src / 'index.html' if url.endswith('/') else src).read_text(encoding='utf8')
         page.feed(markup)
+        assert not page.robots.intersection({'noindex', 'none'}), url
         comparison = url == BASE + 'guides/apple-photos-vs-photo-cleaner/'
         assert page.sources == (APP_SOURCES if comparison else set()), url
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', markup, re.S):
@@ -165,6 +173,9 @@ def check():
                  'find-duplicate-photos-external-drive-mac'):
         dest = BASE + 'guides/' + slug + '/'
         assert dest in paths[BASE] and dest in paths[BASE + 'en.html'], dest
+    for slug in ('find-delete-large-videos-iphone', 'organize-iphone-vacation-photos',
+                 'is-photo-cleaner-app-safe'):
+        assert BASE + 'guides/' + slug + '/' in paths[BASE], slug
     reachable, todo = set(), [BASE]
     while todo:
         current = todo.pop()
@@ -173,8 +184,18 @@ def check():
         reachable.add(current)
         todo.extend(paths[current] & paths.keys())
     assert reachable == set(pages), set(pages) - reachable
+    # Keep a plain-text fallback for Search Console, generated from validated XML.
+    target = ROOT / 'sitemap.txt'
+    expected = ''.join(url + '\n' for url in pages).encode('utf-8')
+    if write_text_sitemap:
+        target.write_bytes(expected)
+    assert target.is_file() and target.read_bytes() == expected, (
+        'Run python3 .github/check_site.py --write-text-sitemap after changing sitemap URLs')
     print(f'{len(pages)} pages, {len(LANGUAGES)} languages, {links} store links, {len(campaigns)} campaigns checked.')
 
 
 if __name__ == '__main__':
-    check()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--write-text-sitemap', action='store_true',
+                        help='Regenerate sitemap.txt from sitemap.xml after validation')
+    check(parser.parse_args().write_text_sitemap)
