@@ -34,7 +34,7 @@
     "name": "PhotoMind",
     "url": "https://lynxzhang.github.io/photomind-support/"
   },
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-20",
   "isPartOf": {
     "@id": "https://lynxzhang.github.io/photomind-support/guides/#guides"
   }
@@ -55,9 +55,8 @@
     <p class="eyebrow">PhotoMind for iPhone</p>
     <h1>Find a moment inside an iPhone video by scene or text</h1>
     <p class="lead">PhotoMind can find a clip by what happens on screen and suggest a matching time. It searches selected frames on your iPhone. A brief action between samples can be missed, and the match may start a few seconds from the moment you remember.</p>
-        <p><a href="/photomind-support/guides/iphone-photo-search-test/#video">Download the four-second sign test</a>. The word PARKING appears at 0:02. Our English text search returned that timestamp. If you only remember an action, try a phrase such as “child riding a bike” and check the frames around the match.</p>
+        <p><a href="#test">Try a four-second video search</a>. You can search for words on screen. PhotoMind does not transcribe speech. If you only remember an action, try a phrase such as “child riding a bike” and check the frames around the match.</p>
         <p class="fine source-note">Official PhotoMind guide · Checked December 17, 2026</p>
-        <p><a href="/photomind-support/guides/search-inside-iphone-videos/#test">In a four-second test, a search for PARKING found the second half of the clip</a>. The test used a sign visible in the video. Audio is not transcribed.</p>
     <section>
       <h2>Find the right clip</h2>
       <p>Open Search and enter “kids riding bikes”. Look for a thumbnail with a duration. Open it and play the surrounding seconds. If the moment is missing, try a detail that stayed in view longer, such as the yellow coat.</p>
@@ -75,7 +74,8 @@
     </section>
     <section id="test">
       <h2>Can a word on a sign find a moment inside a video?</h2>
-      <p>We checked this in PhotoMind for iOS 1.3.11 (build 93). We created a four-second video at one frame per second. The words <strong>PARKING B2</strong> appeared only in the second half.</p>
+      <p><a href="../iphone-photo-search-test/pm-sign.mov" download>Download the silent clip (MOV, 124 KB)</a>. Search for PARKING after text analysis. In the <a href="../iphone-photo-search-test/#method">1.4.5 simulator check</a>, PhotoMind read the sign at 0:02 and 0:03 and returned 0:02. We sampled one frame per second. Play from just before the suggested time to check the transition.</p>
+      <p>In an earlier, separate check with PhotoMind for iOS 1.3.11 (build 93), we tested a mixed-language query. We created a four-second video at one frame per second. The words <strong>PARKING B2</strong> appeared only in the second half.</p>
       <ol><li><strong>0:00–0:01</strong> · The sign was absent.</li><li><strong>0:02–0:03</strong> · The sign was visible.</li><li><strong>Result</strong> · The app extracted frames, read the sign and returned a match at or after 0:02 when the test searched for “PARKING 视频” (PARKING video).</li></ol>
       <p>This was a controlled test of visible text in a generated movie. It checked the half of the clip that matched. It did not measure accuracy across a library or guarantee the exact first frame.</p>
     </section>
