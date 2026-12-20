@@ -1,0 +1,65 @@
+PhotoMind review kit | December 20, 2026
+Prepared by Xiang Zhang, the developer of PhotoMind. For independent testing.
+App Store ID 6813139494
+https://apps.apple.com/us/app/photomind-photo-cleaner/id6813139494
+https://lynxzhang.github.io/photomind-support/press/
+
+Start with your own observations
+-------------------------------
+Open comparison.csv in a spreadsheet and work on a copy. Use one copy per
+app and device. Record app version, OS, access and whether originals are
+local. Mark unsupported or unavailable tasks separately from failed tests.
+Choose your favorite of the two sandcastle pictures before asking any app.
+No deletion is needed. Do not use personal media for these checks.
+
+1. On iPhone, save the five distinct JPEGs from samples/ to Photos. Leave
+   pm-dog-copy.jpg and the movie out for now. Give each app access to the
+   same items. Let any downloads and analysis finish. Try the nine English
+   phrases, recording the first result and any uncertainty label.
+2. For an offline check, keep the originals locally. Disable Wi-Fi and
+   cellular data, reopen the app and try a fresh description. Check whether
+   a result opens at full size. Restore your previous network settings.
+   This tests availability offline. It cannot prove what happens online.
+3. Add pm-sign.mov separately. Search visible text for PARKING. Compare
+   the suggested time with the frame you see. Try describing the scene
+   separately. This clip is silent.
+4. Try the dog copy last. Photos can skip an import. Verify there are two
+   files before scoring duplicate detection. For a reliable file-level
+   check on Mac, use the extracted samples/ folder directly. Check the
+   file paths, the selected copy and the selection after changing it.
+5. Optionally use a separate test Photos library on Mac containing only
+   pm-sunset.jpg. Confirm the app has access to the intended library. Check
+   which files it thinks are already in Photos. Skip this test if it would
+   require changing your primary library or iCloud settings.
+6. Keep your own results before opening developer-data/. Report misses as
+   well as hits. The last two worksheet rows are optional workflow tests.
+
+What is included
+----------------
+samples/ contains five distinct synthetic demo photos, one unchanged copy
+and one four-second silent movie. sha256.txt lists their hashes. On a Mac,
+open Terminal in the extracted kit folder and run
+  (cd samples && shasum -a 256 -c ../sha256.txt)
+
+developer-data/search-results.csv contains the first results for five
+distinct photos in an iPhone 16 Pro simulator, iOS 26.5, development build
+1.4.5 (111). These component checks do not measure real-device performance.
+Method and limits
+https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/#method
+
+developer-data/bike-1440p-results.csv measures compression of a different
+13.96-second bike clip. The bike clip is not included. Do not compare
+those byte counts with the four-second sign movie.
+Source, settings and limits
+https://lynxzhang.github.io/photomind-support/guides/compress-video-iphone/#quality-levels
+
+App screenshots with version notes
+https://lynxzhang.github.io/photomind-support/press/#screenshots
+Mac folder test
+https://lynxzhang.github.io/photomind-support/guides/find-duplicate-photos-external-drive-mac/#folder-test
+
+On iPhone and Mac, search is free. Cleanup includes a cumulative 2 GB
+allowance. Full compression requires Pro. Check local pricing and feature
+availability in the tested build.
+Developer contact
+zhangxiang_0318@126.com

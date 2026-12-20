@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Compare an external drive with Apple Photos on Mac | PhotoMind</title>
+    <title>Find duplicate photos on an external drive with a Mac | PhotoMind</title>
     <meta
       name="description"
       content="Check a Finder folder against Apple Photos without importing files. Separate exact duplicates from possible library matches and review removal options."
@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="/photomind-support/marketing.css" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="PhotoMind" />
-    <meta property="og:title" content="Compare an external drive with Apple Photos on Mac | PhotoMind" />
+    <meta property="og:title" content="Find duplicate photos on an external drive with a Mac | PhotoMind" />
     <meta
       property="og:description"
       content="Check a Finder folder against Apple Photos without importing files. Separate exact duplicates from possible library matches and review removal options."
@@ -32,7 +32,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Compare an external drive with Apple Photos on Mac",
+  "headline": "Find duplicate photos on an external drive with a Mac",
   "description": "Check a Finder folder against Apple Photos without importing files. Separate exact duplicates from possible library matches and review removal options.",
   "mainEntityOfPage": "https://lynxzhang.github.io/photomind-support/guides/find-duplicate-photos-external-drive-mac/",
   "author": {
@@ -45,7 +45,7 @@
     "name": "PhotoMind"
   },
   "image": "https://lynxzhang.github.io/photomind-support/guides/find-duplicate-photos-external-drive-mac/folders.jpg",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-20",
   "inLanguage": "en",
   "isPartOf": {
     "@id": "https://lynxzhang.github.io/photomind-support/guides/#guides"
@@ -83,7 +83,7 @@
     <main id="content" class="wrap">
       <article class="article">
         <p class="eyebrow"><a href="/photomind-support/guides/">MAC PHOTO GUIDES</a></p>
-        <h1>Compare an external drive with Apple Photos on Mac</h1>
+        <h1>Find duplicate photos on an external drive with a Mac</h1>
         <p class="lead">PhotoMind for Mac checks a folder or external drive against your Apple Photos library without importing it. Open Clean → Folders &amp; Drives, grant Photos access and inspect Likely in Photos. Verify the original before removing an external copy.</p>
         <section id="which-match">
           <h2>Which result answers your question?</h2>
@@ -91,9 +91,19 @@
           <p>A small JPEG export and a high-resolution original can look alike. Keep the external original until you have verified a separate backup. <a href="/photomind-support/support-mac.html#en">Mac permissions and keyboard shortcuts</a>.</p>
         </section>
         <section id="folder-test">
-          <h2>Try a folder with one known duplicate</h2>
-          <p>Unzip <a href="/photomind-support/guides/iphone-photo-search-test/#copies">the sample library</a> in a temporary folder on your drive. The two dog files have matching bytes. The two sandcastle files do not. To check the pair independently on a Mac, open Terminal in that folder and run <code>shasum -a 256 pm-dog*.jpg</code>. The two lines should begin with the same checksum.</p>
-          <p>For a separate library check, import just the boat photo (pm-sunset.jpg) into Photos. Leave the dog files in Finder. Compare that folder to Photos and inspect the proposed match without removing files. <a href="https://overmacs.com/?p=photosweeper">PhotoSweeper</a> also works with external storage and Photos libraries.</p>
+          <h2>Which files should match on the drive?</h2>
+          <p>Unzip the <a href="../../press/#mac">review kit</a> on your drive. Select the samples folder in PhotoMind and leave the files in place.</p>
+          <table class="test-results">
+            <caption>Known contents of the test folder</caption>
+            <thead><tr><th scope="col">Files</th><th scope="col">What to check</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Two dog JPEGs</th><td>549,918 bytes each, same checksum. One exact pair.</td></tr>
+              <tr><th scope="row">Two sandcastles</th><td>450,899 and 436,331 bytes. Two different shots.</td></tr>
+              <tr><th scope="row">Boat at sunset</th><td>One file in the folder. Use it for the separate Photos check.</td></tr>
+            </tbody>
+          </table>
+          <p>To verify the dog pair, open Terminal in the samples folder and run <code>shasum -a 256 pm-dog*.jpg</code>. The two lines should begin with the same checksum.</p>
+          <p>If you have a test Mac with an empty system Photos library, import just the boat photo (pm-sunset.jpg) into Photos. Leave the dog files in Finder. Compare that folder to Photos and inspect the proposed match without removing files. <a href="https://overmacs.com/?p=photosweeper">PhotoSweeper</a> also works with external storage and Photos libraries.</p>
         </section>
         <p class="fine">Official PhotoMind guide · Checked December 17, 2026 · For macOS 14 and later. Keep a separate backup before you start.</p>
         <section>

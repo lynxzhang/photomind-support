@@ -6,6 +6,7 @@ from xml.etree import ElementTree
 import argparse
 import csv
 import hashlib
+import io
 import json
 import zipfile
 import re
@@ -99,8 +100,60 @@ def check_samples():
         assert all(row[k] in manifest for k in ('rank_2', 'rank_3') if row[k]), row
 
 
-def check(write_text_sitemap=False):
+def check_review_kit(write=False):
+    folder = ROOT / 'guides/iphone-photo-search-test'
+    press = ROOT / 'press'
+    with (folder / 'search-results.csv').open(encoding='utf-8') as f:
+        tests = [('Scene search', row['query'], 'First file and confidence label')
+                 for row in csv.DictReader(f)]
+    tests.extend([
+        ('Offline', 'Use a new phrase after setup with local originals and radios off',
+         'Can you search and open the original?'),
+        ('Visible text', 'Search for PARKING in pm-sign.mov', 'Suggested time and first visible time'),
+        ('Duplicate files', 'Compare both dog files', 'Imported count and exact group membership'),
+        ('Best shot', 'Compare the two sandcastle shots', 'Your pick, suggested keeper and selection changes'),
+        ('Mac', 'Compare samples with a test Photos library containing only pm-sunset.jpg',
+         'Which paths are flagged as library matches?'),
+        ('Optional albums', 'File two unfiled photos in a new album', 'Unfiled and library totals before and after'),
+        ('Optional compression', 'Preview a local clip, then export if available',
+         'Preview duration, resolution, bytes before and after, paid steps'),
+    ])
+    sheet = io.StringIO(newline='')
+    writer = csv.writer(sheet, lineterminator='\n')
+    writer.writerow(['Task', 'Input', 'What to record', 'App and version', 'Device and OS',
+                     'Access and setup', 'Observed result', 'Limitations'])
+    for test in tests:
+        writer.writerow([*test, '', '', '', '', ''])
+    worksheet = sheet.getvalue().encode('utf-8')
+    target = press / 'comparison.csv'
+    if write:
+        target.write_bytes(worksheet)
+    assert target.read_bytes() == worksheet, 'Regenerate the review kit'
+    files = {
+        'README.txt': (press / 'README.txt').read_bytes(),
+        'comparison.csv': worksheet,
+        'sha256.txt': (folder / 'sha256.txt').read_bytes(),
+        'developer-data/search-results.csv': (folder / 'search-results.csv').read_bytes(),
+        'developer-data/bike-1440p-results.csv':
+            (ROOT / 'guides/compress-video-iphone/bike-1440p-results.csv').read_bytes(),
+    }
+    with zipfile.ZipFile(folder / 'photomind-samples.zip') as samples:
+        for name in samples.namelist():
+            files['samples/' + name] = samples.read(name)
+    archive = press / 'photomind-review-kit.zip'
+    if write:
+        with zipfile.ZipFile(archive, 'w') as kit:
+            for name, data in files.items():
+                kit.writestr(zipfile.ZipInfo(name), data)
+    with zipfile.ZipFile(archive) as kit:
+        assert sorted(kit.namelist()) == sorted(files)
+        for name, data in files.items():
+            assert kit.read(name) == data, f'Outdated review kit entry: {name}'
+
+
+def check(write_text_sitemap=False, write_review_kit=False):
     check_samples()
+    check_review_kit(write_review_kit)
     root = ElementTree.parse(ROOT / 'sitemap.xml').getroot()
     ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
     assert root.tag == ns + 'urlset'
@@ -198,4 +251,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--write-text-sitemap', action='store_true',
                         help='Regenerate sitemap.txt from sitemap.xml after validation')
-    check(parser.parse_args().write_text_sitemap)
+    parser.add_argument('--write-review-kit', action='store_true',
+                        help='Rebuild the comparison worksheet and reviewer ZIP')
+    args = parser.parse_args()
+    check(args.write_text_sitemap, args.write_review_kit)

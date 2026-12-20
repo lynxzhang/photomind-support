@@ -46,7 +46,7 @@
     "name": "PhotoMind"
   },
   "inLanguage": "en",
-  "dateModified": "2026-12-18",
+  "dateModified": "2026-12-20",
   "isPartOf": {
     "@id": "https://lynxzhang.github.io/photomind-support/guides/#guides"
   },
@@ -57,7 +57,30 @@
 }
   </script>
   <script defer src="/photomind-support/guide-metrics.js"></script>
-</head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/#dataset",
+  "url": "https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/#results",
+  "name": "PhotoMind scene search on five local photos",
+  "description": "Ranked filenames and match labels for nine English queries in an iPhone simulator running PhotoMind development build 1.4.5 (111). Two queries describe absent subjects.",
+  "creator": {
+    "@type": "Person",
+    "name": "Xiang Zhang"
+  },
+  "about": {
+    "@id": "https://lynxzhang.github.io/photomind-support/#app"
+  },
+  "inLanguage": "en",
+  "distribution": {
+    "@type": "DataDownload",
+    "contentUrl": "https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/search-results.csv",
+    "encodingFormat": "text/csv"
+  }
+}
+    </script>
+  </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <header class="top wrap">
@@ -83,6 +106,7 @@
         <p class="lead">Can an app find a blue boat without a filename hint? Will it mistake two smiles for the same photo? Try the same small library in any iPhone photo app before giving it access to your own pictures.</p>
         <p><a href="photomind-samples.zip" download>Download the sample library (ZIP, 3.2 MB)</a> · <a href="search-results.csv" download>search-results.csv</a> · <a href="sha256.txt">File checksums</a></p>
         <p class="fine">Developer test · December 17, 2026 · Five distinct AI-generated demo photos, one exact copy and one silent video. No personal library required.</p>
+        <p>Comparing apps? <a href="../../press/">Get the review kit</a> with a blank worksheet and the same media. Record each result before looking at ours.</p>
         <section id="start">
           <h2>Start with the five different photos</h2>
           <ol>
@@ -93,6 +117,7 @@
         </section>
         <section id="results">
           <h2>What PhotoMind found in nine English searches</h2>
+          <p>In this five-photo simulator test, PhotoMind returned a match for seven descriptions. Both searches for subjects missing from the set returned suggestions marked “Closest only” in the table. These counts describe this sample only.</p>
           <p>“Blue boat on the sand” found the boat in <strong>pm-sunset.jpg</strong>. “Snowy mountains” brought back the same picture, but PhotoMind marked the results as close alternatives. There is no snowy mountain in the set.</p>
           <table class="test-results">
             <caption>First result from five local images</caption>
