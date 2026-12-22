@@ -80,3 +80,9 @@ html:has(.viewer[open]) {overflow:hidden}
   .scene-hero .lead {order:-2}
   .scene-hero .phones {order:-1;max-width:340px}
 }
+.controls .mac-guide {display:inline-flex;align-items:center;gap:4px;min-height:44px;padding-inline:8px;font:600 15px system-ui}
+@media(max-width:365px){
+  .tour .controls:not([hidden]) {gap:3px}
+  .controls .mac-guide {padding-inline:4px}
+  .controls .mac-guide span {display:none}
+}
