@@ -46,7 +46,7 @@
     "name": "PhotoMind"
   },
   "inLanguage": "en",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-29",
   "isPartOf": {
     "@id": "https://lynxzhang.github.io/photomind-support/guides/#guides"
   },
@@ -153,6 +153,7 @@
         </section>
         <section id="method">
           <h2>How we ran the check</h2>
+          <p><strong>Repeating the test in 2.0?</strong> Search and browsing are free. Use the same files and record your own results in the <a href="../../press/">comparison sheet</a>. The recorded results on this page describe the earlier test build. No deletion or subscription is needed to run these searches.</p>
           <p>We ran PhotoMind’s search code from a 1.4.5 development build (111) in an iPhone 16 Pro simulator on iOS 26.5. The scene search used the local SigLIP 2 model, the same date on every record and empty text fields. The five JPEGs were the only candidates. The <a href="search-results.csv">search results CSV</a> lists up to three results in order.</p>
           <p>We tested the four-second video separately using frame extraction, text recognition and text ranking at its original 640 × 480 resolution and one frame per second. These are small component tests. They do not measure network traffic, performance on a phone or accuracy across a large library.</p>
           <p>For a second check, use a different group of pictures where you know what should be missing. <a href="../apple-photos-vs-photo-cleaner/#choose">Compare photo apps by task</a>.</p>

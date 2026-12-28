@@ -4,7 +4,8 @@ if (languages.length) {
   const selectLanguage = () => {
     const preferred = navigator.language.toLowerCase();
     const family = /^zh-(hant|tw|hk|mo)/.test(preferred) ? 'zh-hant' : preferred.split('-')[0];
-    const current = languages.find(s => s.id === location.hash.slice(1))
+    const target = document.getElementById(location.hash.slice(1));
+    const current = languages.find(section => section.contains(target))
       || languages.find(s => s.lang.toLowerCase().split('-').slice(0,family.split('-').length).join('-') === family)
       || document.getElementById('en');
     for (const section of languages) {
@@ -13,6 +14,7 @@ if (languages.length) {
       if (section === current) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
+    if (current.contains(target)) target.scrollIntoView();
   };
   selectLanguage();
   window.addEventListener('hashchange', selectLanguage);

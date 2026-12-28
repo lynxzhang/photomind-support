@@ -1,4 +1,4 @@
-PhotoMind review kit | December 20, 2026
+PhotoMind review kit | December 29, 2026
 Prepared by Xiang Zhang, the developer of PhotoMind. For independent testing.
 App Store ID 6813139494
 https://apps.apple.com/us/app/photomind-photo-cleaner/id6813139494
@@ -58,8 +58,17 @@ https://lynxzhang.github.io/photomind-support/press/#screenshots
 Mac folder test
 https://lynxzhang.github.io/photomind-support/guides/find-duplicate-photos-external-drive-mac/#folder-test
 
-On iPhone and Mac, search is free. Cleanup includes a cumulative 2 GB
-allowance. Full compression requires Pro. Check local pricing and feature
-availability in the tested build.
+PhotoMind 2.0
+Search and browsing are free. Each device allows up to 50 deletions a day
+for free, including up to 5 videos. Only completed deletions count.
+Try Shuffle & Sort and undo a choice before review. Compare up to five
+seconds of video for free. Full compression, unlimited cleanup, ID photos,
+privacy masks, searchable PDFs and custom exports require Pro.
+Weekly Pro renews automatically until canceled. Eligible new subscribers
+can try it free for 3 days. Lifetime Pro is a one-time purchase. Both
+support Family Sharing on iPhone, iPad and Mac. Existing monthly and
+yearly subscriptions retain access while active. Check the purchase
+screen in the tested version for availability, trial terms and pricing.
+https://lynxzhang.github.io/photomind-support/en.html#pro
 Developer contact
 zhangxiang_0318@126.com
