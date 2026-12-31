@@ -11,7 +11,14 @@ offline. Expand the form to record three searches. Save your observations
 as a CSV for each app before closing or reloading the page. No real photos,
 uploads or account are required for this worksheet.
 
-For the full test, open comparison.csv and work on a copy. Use one copy per
+Short test in field-notes.html
+1. blue boat on the sand
+2. a boat by the water (after going offline)
+3. snowy mountains (then restore your previous network settings)
+
+Full test, including nine English searches
+-----------------------------------------
+Open comparison.csv and work on a copy. Use one copy per
 app and device. Record app version, OS, access and whether originals are
 local. Mark unsupported or unavailable tasks separately from failed tests.
 Choose your favorite of the two sandcastle pictures before asking any app.
