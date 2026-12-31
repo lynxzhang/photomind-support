@@ -82,6 +82,11 @@
         <h1>Offline AI photo search on iPhone by description</h1>
         <p class="lead">PhotoMind searches photos and videos on your iPhone without uploading them. Download the visual model once and let the app prepare the local items you allow. You can then describe a scene offline, even without Apple Intelligence.</p>
         <p>Try “blue boat on the sand” with <a href="/photomind-support/guides/iphone-photo-search-test/#results">our five test photos</a>. The first result was a sunset picture. The boat is in the foreground, and the search used no captions or filenames.</p>
+        <section id="on-device">
+          <h2>What happens when I type a description?</h2>
+          <p>With the app interface set to English, PhotoMind uses a local SigLIP 2 model to represent pictures and phrases as lists of numbers. The app compares those numbers on your device. A picture can match “blue boat” even if its filename only mentions a sunset. A close result can also be wrong.</p>
+          <p>Try a second phrase in your own words. <a href="https://github.com/google-research/big_vision/blob/main/big_vision/configs/proj/image_text/README_siglip2.md">About SigLIP 2</a> · <a href="../iphone-photo-search-test/#repeat">Try the same scene in different words</a>.</p>
+        </section>
         <section id="airplane-mode">
           <h2>How to check that a search works offline</h2>
           <ol><li>Choose a photo you just took and a short clip of the same activity, both saved on your iPhone. Give PhotoMind access to both.</li><li>While online, let the visual model finish downloading. Wait for both items to be analyzed. Search for the action and note which items appear.</li><li>Turn on Airplane Mode and make sure Wi-Fi is off. Reopen the app and try another description of the same action. Open a result to check the original. Restore your previous network settings when done.</li></ol>
@@ -114,7 +119,7 @@
             <a href="../find-family-photos-and-videos-on-iphone/search.webp"><img src="../find-family-photos-and-videos-on-iphone/search.webp" width="603" height="1311" loading="lazy" alt="PhotoMind Find results for kids riding bikes showing photos and a video thumbnail labeled 0:06."></a>
             <figcaption>Our sample returned seven photos and one video. Tap the thumbnail marked 0:06 to play the clip. <a href="../find-family-photos-and-videos-on-iphone/search.webp">View full screenshot</a></figcaption>
           </figure>
-          <p>Open a still if you want to choose the best shot. The <a href="../find-family-photos-and-videos-on-iphone/#open-compare-photos">illustrated bike ride tutorial</a> shows where to tap <strong>Compare Photos</strong> and how to review the suggested keeper.</p>
+          <p>Open a still if you want to choose the best shot. The <a href="../find-family-photos-and-videos-on-iphone/#open-compare-photos">illustrated bike ride tutorial</a> shows how to review the suggested keeper.</p>
         </section>
         <section>
           <h2>If a photo or clip is missing</h2>

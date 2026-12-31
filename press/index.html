@@ -34,9 +34,11 @@
     "name": "PhotoMind",
     "url": "https://lynxzhang.github.io/photomind-support/"
   },
-  "dateModified": "2026-12-29"
+  "dateModified": "2026-12-31"
 }
   </script>
+  <link rel="stylesheet" href="field-notes.css">
+  <script defer src="field-notes.js"></script>
   <script defer src="/photomind-support/guide-metrics.js"></script>
 </head>
 <body>
@@ -51,10 +53,58 @@
 
     <p class="eyebrow">For reviewers · From the developer</p>
     <h1>PhotoMind review kit for iPhone and Mac</h1>
-    <p class="lead">Can a photo app tell two smiles apart? Try PhotoMind or another app with the same five synthetic photos, one exact copy and a four-second video. No personal photos or deletions required.</p>
+    <p class="lead">Does a photo search app tell you when the picture is missing? Compare any two apps on the same five synthetic photos. The kit also includes an exact copy and a four-second silent video. Keep your own photos out of the test.</p>
     <p><a class="cta" href="photomind-review-kit.zip" download>Download kit (3.2 MB ZIP)</a></p>
     <p><a href="comparison.csv" download>Blank worksheet (16 checks)</a> · <a href="README.txt">Instructions</a> · <a href="#screenshots">Screenshots</a></p>
-    <p>Jump to the <a href="#iphone">iPhone search test</a> or the <a href="#mac">Mac drive test</a>. Record your observations before opening the developer results. Use a fresh worksheet for each app and note its version, permissions and any paid steps.</p>
+    <p>Start with <a href="#field-test">three searches</a>, <a href="#iphone">two similar shots</a> or <a href="#mac">a Mac drive</a>. All three checks leave the originals in place. <a href="#facts">Check the free limits</a> · <a href="#languages">Deutsch &amp; français</a>.</p>
+    <section id="field-test">
+      <h2>Three searches, one small library</h2>
+      <p>Save the five different JPEGs from the kit to Photos. Leave pm-dog-copy.jpg and the movie out. Use a test library or grant access to just those photos. Wait for each app to finish setup and keep the originals on the device.</p>
+      <ol>
+        <li>Try <strong>blue boat on the sand</strong>. Record the first file and any message about the match.</li>
+        <li>Turn off Wi-Fi and cellular data. Reopen the app. Try <strong>a boat by the water</strong>. Can you open the original?</li>
+        <li>Search for <strong>snowy mountains</strong>. If you see a photo, does the app flag uncertainty? Restore your network settings.</li>
+      </ol>
+      <p>Use the same settings for each app. This tests offline availability after setup. It cannot show what an app sends while online.</p>
+      <details hidden id="notes">
+        <summary>Record results and download a CSV</summary>
+        <p>Use one sheet per app. Your entries stay in this tab. Save a CSV before reloading or changing apps. No upload is needed.</p>
+        <div class="fields">
+          <label>App and version<input id="tested-app" maxlength="90" placeholder="Name and build"></label>
+          <label>Device, OS and setup<input id="test-setup" maxlength="150" placeholder="Model, OS, access, network"></label>
+        </div>
+        <fieldset>
+          <legend>blue boat on the sand</legend>
+          <div class="fields">
+            <label>First result<select><option value="">Not tested</option><option>No results</option><option>pm-beach.jpg</option><option>pm-dog.jpg</option><option>pm-family-beach-01.jpg</option><option>pm-family-beach-02.jpg</option><option>pm-sunset.jpg</option><option>Another item</option><option>Search unavailable</option></select></label>
+            <label>What did the app say?<input maxlength="200" placeholder="Label, warning or none"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>a boat by the water</legend>
+          <div class="fields">
+            <label>First result<select><option value="">Not tested</option><option>No results</option><option>pm-beach.jpg</option><option>pm-dog.jpg</option><option>pm-family-beach-01.jpg</option><option>pm-family-beach-02.jpg</option><option>pm-sunset.jpg</option><option>Another item</option><option>Search unavailable</option></select></label>
+            <label>What did the app say?<input maxlength="200" placeholder="Label, warning or none"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>snowy mountains</legend>
+          <div class="fields">
+            <label>First result<select><option value="">Not tested</option><option>No results</option><option>pm-beach.jpg</option><option>pm-dog.jpg</option><option>pm-family-beach-01.jpg</option><option>pm-family-beach-02.jpg</option><option>pm-sunset.jpg</option><option>Another item</option><option>Search unavailable</option></select></label>
+            <label>What did the app say?<input maxlength="200" placeholder="Label, warning or none"></label>
+          </div>
+        </fieldset>
+        <button type="button">Save results as CSV</button>
+        <output aria-live="polite"></output>
+      </details>
+    </section>
+    <p>Prefer to work offline? Open <strong>field-notes.html</strong> in the extracted kit on a computer. For all 16 checks use <a href="comparison.csv" download>the full worksheet</a>. After recording your results, <a href="../guides/iphone-photo-search-test/#repeat">compare them with our simulator run</a>.</p>
+    <details id="languages">
+      <summary>Run another round in German or French</summary>
+      <p>Use a fresh copy of the <a href="comparison.csv" download>worksheet</a>. Replace the first three inputs with the phrases below. Record the interface language and the exact query. Results may differ by language. These are suggested tests, with no scores from the developer.</p>
+      <p lang="de"><strong>Deutsch</strong> · ein blaues Boot im Sand · ein Boot am Wasser · schneebedeckte Berge</p>
+      <p lang="fr"><strong>Français</strong> · un bateau bleu sur le sable · un bateau au bord de l’eau · des montagnes enneigées</p>
+    </details>
     <section id="iphone">
       <h2>iPhone · Search offline and choose a favorite</h2>
       <div class="test-pair">
@@ -64,7 +114,7 @@
       <ol>
         <li>Pick your favorite above. <a href="photomind-review-kit.zip" download>Download the kit (ZIP)</a> and save the five different JPEGs to Photos, skipping pm-dog-copy.jpg. Allow access to those photos and wait for the model download and analysis.</li>
         <li>Keep the originals on your phone. Turn off Wi-Fi and cellular data. Try “blue boat on the sand” and “snowy mountains”. Record the first result, any uncertainty label and whether the original opens. Restore your network settings.</li>
-        <li>Search for “girl building a sandcastle”. Open a still and tap Compare Photos if a group appears. Does the suggested keeper agree with your pick? Check that you can keep both, then exit without deleting.</li>
+        <li>Search for “girl building a sandcastle”. Touch and hold a photo result and try Find Similar. Does the other portrait appear? If a group is available under similar photos, does its suggested keeper agree with your pick? Check that you can keep both, then exit without deleting.</li>
       </ol>
       <p>iCloud-only originals may need a connection. This checks offline use only. Our <a href="../guides/iphone-photo-search-test/#results">nine search results</a> come from a simulator. For a separate <a href="../guides/search-inside-iphone-videos/#test">video test</a>, try finding text visible in the silent clip.</p>
     </section>
@@ -99,7 +149,7 @@
     </section>
     <section>
       <h2>Developer contact</h2>
-      <p>For review questions, write to <a href="mailto:zhangxiang_0318@126.com">zhangxiang_0318@126.com</a>. Review kit updated December 20, 2026.</p>
+      <p>For review questions, write to <a href="mailto:zhangxiang_0318@126.com">zhangxiang_0318@126.com</a>. Review kit updated December 31, 2026.</p>
     </section>
     <aside class="download" id="store">
       <h2>PhotoMind</h2>

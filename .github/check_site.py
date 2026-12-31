@@ -139,7 +139,26 @@ def check_review_kit(write=False):
     if write:
         target.write_bytes(worksheet)
     assert target.read_bytes() == worksheet, 'Regenerate the review kit'
+    # Build the offline field sheet from the public page so the two tests stay identical.
+    page = (press / 'index.html').read_text()
+    section = page.split('<section id="field-test">', 1)[1].split('</section>', 1)[0]
+    assert section.count('<fieldset>') == 3 and 'id="notes"' in section
+    css = (press / 'field-notes.css').read_text()
+    js = (press / 'field-notes.js').read_text()
+    offline = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Compare photo search apps offline</title>
+<style>
+body {{ font: 1rem/1.6 system-ui,sans-serif; margin: 2rem auto; padding: 0 1rem; max-width: 46rem; color: #192d29 }}
+{css}
+</style></head><body><main><h1>Photo search field notes</h1>
+<section>{section}</section><p>PhotoMind developer kit · Compare any apps you choose.</p></main>
+<script>{js}</script></body></html>
+"""
     files = {
+        'field-notes.html': offline.encode('utf-8'),
         'README.txt': (press / 'README.txt').read_bytes(),
         'comparison.csv': worksheet,
         'sha256.txt': (folder / 'sha256.txt').read_bytes(),

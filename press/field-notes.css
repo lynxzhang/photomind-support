@@ -1,0 +1,12 @@
+#notes { margin: 1.2rem 0; border-block: 1px solid #88a69a; padding-block: 1rem; }
+#notes summary { font-weight: 650; cursor: pointer; }
+#notes fieldset { border: 0; padding: .4rem 0 0; min-width: 0; margin: 1.35rem 0; }
+#notes legend { padding: 0; font-weight: 700; }
+#notes .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.8rem; }
+#notes label { font-size: .93rem; }
+#notes input, #notes select { display:block; width:100%; box-sizing:border-box; padding:.56rem; min-height:44px; font: 1rem/1.5 system-ui,sans-serif; margin-top:.28rem; border:1px solid #789389; border-radius:.55rem; }
+#notes button { font:600 1rem/1.3 system-ui,sans-serif; background:#145e50; color:white; padding:.8rem 1.25rem; border:0; border-radius:1.5rem; cursor:pointer; }
+#notes output { margin-left:.7rem; display:inline-block; }
+#notes :focus-visible { outline:3px solid #b86510; outline-offset:3px; }
+#notes input::placeholder { color: #5c6660; opacity: 1; }
+@media (prefers-color-scheme: dark) { .article #notes input::placeholder { color: #c0c8c3; } }
