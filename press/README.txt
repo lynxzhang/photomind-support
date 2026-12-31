@@ -79,9 +79,14 @@ https://lynxzhang.github.io/photomind-support/press/#screenshots
 Mac folder test
 https://lynxzhang.github.io/photomind-support/guides/find-duplicate-photos-external-drive-mac/#folder-test
 
-PhotoMind 2.0
-Search and browsing are free. Each device allows up to 50 deletions a day
-for free, including up to 5 videos. Only completed deletions count.
+Record your platform and version
+Mac 1.4.6 includes free search and 2 GB of cleanup in total.
+Mac version differences
+https://lynxzhang.github.io/photomind-support/support-mac.html#pro-en
+
+iPhone and iPad 2.1
+Search and browsing are free. Each device allows up to 20 deletions a day
+for free, including up to 2 videos. Only completed deletions count.
 Try Shuffle & Sort and undo a choice before review. Compare up to five
 seconds of video for free. Full compression, unlimited cleanup, ID photos,
 privacy masks, searchable PDFs and custom exports require Pro.

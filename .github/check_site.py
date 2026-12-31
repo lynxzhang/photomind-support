@@ -186,6 +186,41 @@ body {{ font: 1rem/1.6 system-ui,sans-serif; margin: 2rem auto; padding: 0 1rem;
             assert kit.read(name) == data, f'Outdated review kit entry: {name}'
 
 
+def check_free_limits():
+    # A video counts toward the total. The five-second export preview is separate.
+    mac = (ROOT / 'support-mac.html').read_text()
+    for tag in LANGUAGES:
+        mobile = (ROOT / (tag + '.html')).read_text()
+        plan = mobile.split('<h2 id="pro">', 1)[1].split('</p>', 1)[0]
+        versions = mac.split(f'<h3 id="pro-{tag}">', 1)[1].split('</section>', 1)[0]
+        earlier, later = versions.split('<h4>Mac 2.1</h4>', 1)
+        assert 'Mac 1.4.6' in earlier
+        for description in (plan.split('</h2>')[1], later.split('</p>')[0]):
+            numbers = re.findall(r'[0-9]+', description)
+            assert sorted(numbers[:2]) == ['2', '20'], (tag, numbers)
+            assert '50' not in numbers and '45' not in numbers
+    files = [ROOT / 'press/README.txt', ROOT / 'press/index.html',
+             ROOT / 'guides/iphone-photo-cleaner-without-subscription/index.html']
+    for filename in files:
+        text = filename.read_text()
+        assert '20 ' in text and '2 videos' in text and '2 GB' in text, filename
+        assert not re.search(r'\b(50 (items|daily|deletions)|5 videos|45 photos)\b', text), filename
+
+
+def check_video_sample():
+    folder = ROOT / 'guides/search-inside-iphone-videos'
+    html = (folder / 'index.html').read_text()
+    for asset in ('sign.mp4', 'moment.css', 'moment.js', 'sign-frames.csv'):
+        assert (folder / asset).is_file() and f'"{asset}"' in html, asset
+    with (folder / 'sign-frames.csv').open(newline='') as stream:
+        frames = list(csv.DictReader(stream))
+    assert [(int(f['start_seconds']), int(f['end_seconds_exclusive'])) for f in frames] == [
+        (i, i + 1) for i in range(4)]
+    assert [f['visible_text'] for f in frames] == ['', '', 'PARKING B2', 'PARKING B2']
+    assert re.findall(r'aria-controls="sign-clip">([^<]+)', html) == [
+        f"0:0{frame['start_seconds']}" for frame in frames]
+
+
 def check(write_text_sitemap=False, write_review_kit=False):
     check_samples()
     check_review_kit(write_review_kit)
@@ -274,6 +309,16 @@ def check(write_text_sitemap=False, write_review_kit=False):
     for slug in ('find-delete-large-videos-iphone', 'organize-iphone-vacation-photos',
                  'is-photo-cleaner-app-safe'):
         assert BASE + 'guides/' + slug + '/' in paths[BASE], slug
+    check_video_sample()
+    check_free_limits()
+    # Older App Store and support links must lead to the current public resources.
+    for entry in ('en.html', 'guides/organize-iphone-vacation-photos/',
+                  'guides/find-family-photos-and-videos-on-iphone/'):
+        for dest in ('press/', 'guides/search-inside-iphone-videos/', 'guides/iphone-photo-search-test/'):
+            assert BASE + dest in paths[BASE + entry], (entry, dest)
+    # Active links from the home page must reach each canonical URL in two clicks.
+    shallow = {BASE} | paths[BASE]
+    assert set(pages) <= shallow.union(*(paths.get(dest, set()) for dest in shallow))
     reachable, todo = set(), [BASE]
     while todo:
         current = todo.pop()
