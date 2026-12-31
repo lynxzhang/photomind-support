@@ -143,6 +143,12 @@ def check_review_kit(write=False):
     page = (press / 'index.html').read_text()
     section = page.split('<section id="field-test">', 1)[1].split('</section>', 1)[0]
     assert section.count('<fieldset>') == 3 and 'id="notes"' in section
+    queries = ['blue boat on the sand', 'a boat by the water', 'snowy mountains']
+    instructions = section.split('<details', 1)[0]
+    assert re.findall(r'<legend>([^<]+)</legend>', section) == queries
+    assert re.findall(r'<li>.*?<strong>([^<]+)</strong>', instructions) == queries
+    short_test = (press / 'README.txt').read_text().split('Full test,', 1)[0]
+    assert all(text in instructions and text in short_test for text in ['field-notes.html', *queries])
     css = (press / 'field-notes.css').read_text()
     js = (press / 'field-notes.js').read_text()
     offline = f"""<!doctype html>
