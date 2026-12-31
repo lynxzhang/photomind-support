@@ -46,7 +46,7 @@
     "name": "PhotoMind"
   },
   "inLanguage": "en",
-  "dateModified": "2026-12-29",
+  "dateModified": "2026-12-31",
   "isPartOf": {
     "@id": "https://lynxzhang.github.io/photomind-support/guides/#guides"
   },
@@ -85,10 +85,19 @@
         <section id="airplane-mode">
           <h2>How to check that a search works offline</h2>
           <ol><li>Choose a photo you just took and a short clip of the same activity, both saved on your iPhone. Give PhotoMind access to both.</li><li>While online, let the visual model finish downloading. Wait for both items to be analyzed. Search for the action and note which items appear.</li><li>Turn on Airplane Mode and make sure Wi-Fi is off. Reopen the app and try another description of the same action. Open a result to check the original. Restore your previous network settings when done.</li></ol>
-          <p>If a thumbnail is visible but the full photo will not open, check whether the original is only in iCloud. A prepared index can find a match while Photos still needs a connection to retrieve the file. If you turn on additional iCloud analysis, the first 100 items are free. Further analysis requires Pro.</p>
+          <p><strong>What needs a connection?</strong> Downloading the visual model and fetching originals stored only in iCloud. For optional additional iCloud analysis, the first 100 items are free. Further analysis requires Pro.</p>
           <p>Search is free on iOS 16 and later. <a href="/photomind-support/privacy.html">How PhotoMind handles your library</a> · <a href="/photomind-support/guides/search-inside-iphone-videos/#test">Read the video timestamp test</a>.</p>
         </section>
-        <p class="fine">Official PhotoMind guide · Checked December 17, 2026 · iPhone settings and labels may vary by iOS version.</p>
+        <p class="fine">Official PhotoMind guide · Updated December 31, 2026 · iPhone settings and labels may vary by iOS version.</p>
+        <section id="offline-checks">
+          <h2>Why does search work but the photo won’t open?</h2>
+          <dl class="example-list">
+            <div><dt>No results for a new photo</dt><dd>Check that PhotoMind has permission to read it and has finished preparing it. For a control, try a photo that already appeared in a search while online.</dd></div>
+            <div><dt>A result opens only online</dt><dd>The index can find an item even when Photos needs iCloud to fetch the original. Download the original, then repeat the offline test.</dd></div>
+            <div><dt>The wrong scene appears</dt><dd>Try a detail visible in the frame. Compare the <a href="../iphone-photo-search-test/#blue-boat-on-the-sand">boat match</a> with the <a href="../iphone-photo-search-test/#snowy-mountains">missing mountain scene</a> from the same five photos.</dd></div>
+          </dl>
+          <p>Airplane Mode checks whether search still works without a connection. It cannot tell you what happens when the phone is online. See the <a href="../../privacy.html">data handling policy</a>.</p>
+        </section>
         <section id="missing-scene">
           <h2>What if the scene isn’t in my library?</h2>
           <p>A first result can be a weak match. In our five-photo simulator check, PhotoMind returned close alternatives for “snowy mountains” and “a birthday cake with candles”. Neither subject was present. The other seven descriptions returned matches. <a href="../iphone-photo-search-test/search-results.csv" download>See the ranked filenames (CSV)</a>.</p>
