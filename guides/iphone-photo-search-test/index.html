@@ -28,6 +28,7 @@
       property="og:image"
       content="https://lynxzhang.github.io/photomind-support/guides/iphone-photo-search-test/pm-family-beach-01.jpg"
     />
+    <link rel="alternate" type="text/csv" title="Ranked photo search results" href="search-results.csv" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
 {
@@ -46,7 +47,7 @@
     "name": "PhotoMind"
   },
   "inLanguage": "en",
-  "dateModified": "2026-12-29",
+  "dateModified": "2026-12-31",
   "isPartOf": {
     "@id": "https://lynxzhang.github.io/photomind-support/guides/#guides"
   },
@@ -107,6 +108,7 @@
         <p><a href="photomind-samples.zip" download>Download the sample library (ZIP, 3.2 MB)</a> · <a href="search-results.csv" download>search-results.csv</a> · <a href="sha256.txt">File checksums</a></p>
         <p class="fine">Developer test · December 17, 2026 · Five distinct AI-generated demo photos, one exact copy and one silent video. No personal library required.</p>
         <p>Comparing apps? <a href="../../press/">Get the review kit</a> with a blank worksheet and the same media. Record each result before looking at ours.</p>
+        <nav aria-label="Sample tests"><a href="#results">Search results</a> · <a href="#copies">Duplicate check</a> · <a href="#video">Video timestamp</a> · <a href="#method">Method</a></nav>
         <section id="start">
           <h2>Start with the five different photos</h2>
           <ol>
@@ -117,21 +119,26 @@
         </section>
         <section id="results">
           <h2>What PhotoMind found in nine English searches</h2>
-          <p>In this five-photo simulator test, PhotoMind returned a match for seven descriptions. Both searches for subjects missing from the set returned suggestions marked “Closest only” in the table. These counts describe this sample only.</p>
+          <p>In a <a href="#method">PhotoMind 1.4.5 simulator test</a> on five local photos, seven queries returned a match. The two queries for absent subjects returned only close alternatives. These results describe this small sample. They do not measure accuracy on a personal library.</p>
           <p>“Blue boat on the sand” found the boat in <strong>pm-sunset.jpg</strong>. “Snowy mountains” brought back the same picture, but PhotoMind marked the results as close alternatives. There is no snowy mountain in the set.</p>
+          <figure class="sample-proof">
+            <a href="pm-sunset.jpg"><img src="pm-sunset.jpg" alt="A blue boat on the sand with an island in the distance at sunset." loading="lazy" width="1536" height="1024"></a>
+            <figcaption><strong>One photo, three queries.</strong> The boat and island are visible. The mountains are missing. <a href="pm-sunset.jpg">Open the original photo</a>.</figcaption>
+          </figure>
+          <p>Open any result to inspect the original image. Each search phrase links to its own row. <a href="search-results.csv">View the source CSV</a>.</p>
           <table class="test-results">
-            <caption>First result from five local images</caption>
-            <thead><tr><th scope="col">Search</th><th scope="col">First photo</th><th scope="col">Result type</th></tr></thead>
+            <caption>Photos in ranked order, first result at the top of each list</caption>
+            <thead><tr><th scope="col">Search</th><th scope="col">Results</th><th scope="col">Type</th></tr></thead>
             <tbody>
-              <tr><th scope="row">dog running through the waves</th><td>Dog</td><td>Match</td></tr>
-              <tr><th scope="row">blue boat on the sand</th><td>Boat</td><td>Match</td></tr>
-              <tr><th scope="row">two children by the water</th><td>Two kids</td><td>Match</td></tr>
-              <tr><th scope="row">girl building a sandcastle</th><td>Sandcastle A</td><td>Match</td></tr>
-              <tr><th scope="row">yellow bucket on a beach</th><td>Sandcastle B</td><td>Match</td></tr>
-              <tr><th scope="row">smiling child with a flower in her hair</th><td>Sandcastle B</td><td>Match</td></tr>
-              <tr><th scope="row">sunset over an island</th><td>Boat</td><td>Match</td></tr>
-              <tr><th scope="row">snowy mountains</th><td>Boat</td><td>Closest only</td></tr>
-              <tr><th scope="row">a birthday cake with candles</th><td>Sandcastle A</td><td>Closest only</td></tr>
+              <tr id="dog-running-through-the-waves"><th scope="row"><a href="#dog-running-through-the-waves">dog running through the waves</a></th><td><ol><li><a href="pm-dog.jpg">Dog</a></li></ol></td><td>Match</td></tr>
+              <tr id="blue-boat-on-the-sand"><th scope="row"><a href="#blue-boat-on-the-sand">blue boat on the sand</a></th><td><ol><li><a href="pm-sunset.jpg">Boat</a></li></ol></td><td>Match</td></tr>
+              <tr id="two-children-by-the-water"><th scope="row"><a href="#two-children-by-the-water">two children by the water</a></th><td><ol><li><a href="pm-beach.jpg">Two kids</a></li><li><a href="pm-family-beach-02.jpg">Sandcastle B</a></li><li><a href="pm-family-beach-01.jpg">Sandcastle A</a></li></ol></td><td>Match</td></tr>
+              <tr id="girl-building-a-sandcastle"><th scope="row"><a href="#girl-building-a-sandcastle">girl building a sandcastle</a></th><td><ol><li><a href="pm-family-beach-01.jpg">Sandcastle A</a></li><li><a href="pm-family-beach-02.jpg">Sandcastle B</a></li></ol></td><td>Match</td></tr>
+              <tr id="yellow-bucket-on-a-beach"><th scope="row"><a href="#yellow-bucket-on-a-beach">yellow bucket on a beach</a></th><td><ol><li><a href="pm-family-beach-02.jpg">Sandcastle B</a></li><li><a href="pm-family-beach-01.jpg">Sandcastle A</a></li><li><a href="pm-beach.jpg">Two kids</a></li></ol></td><td>Match</td></tr>
+              <tr id="smiling-child-with-a-flower-in-her-hair"><th scope="row"><a href="#smiling-child-with-a-flower-in-her-hair">smiling child with a flower in her hair</a></th><td><ol><li><a href="pm-family-beach-02.jpg">Sandcastle B</a></li><li><a href="pm-family-beach-01.jpg">Sandcastle A</a></li></ol></td><td>Match</td></tr>
+              <tr id="sunset-over-an-island"><th scope="row"><a href="#sunset-over-an-island">sunset over an island</a></th><td><ol><li><a href="pm-sunset.jpg">Boat</a></li></ol></td><td>Match</td></tr>
+              <tr id="snowy-mountains"><th scope="row"><a href="#snowy-mountains">snowy mountains</a></th><td><ol><li><a href="pm-sunset.jpg">Boat</a></li><li><a href="pm-beach.jpg">Two kids</a></li><li><a href="pm-dog.jpg">Dog</a></li></ol></td><td>Closest only</td></tr>
+              <tr id="a-birthday-cake-with-candles"><th scope="row"><a href="#a-birthday-cake-with-candles">a birthday cake with candles</a></th><td><ol><li><a href="pm-family-beach-01.jpg">Sandcastle A</a></li><li><a href="pm-family-beach-02.jpg">Sandcastle B</a></li></ol></td><td>Closest only</td></tr>
             </tbody>
           </table>
           <p class="fine">The result type describes the app’s confidence. It cannot tell you whether the scene is really there. Check the first photo yourself, especially if the result says “Closest only”.</p>
@@ -143,8 +150,8 @@
             <figure><img src="pm-family-beach-02.jpg" width="1536" height="1024" loading="lazy" alt="The girl has a wider smile and the sandcastle is slightly different."><figcaption>Sandcastle B · 02</figcaption></figure>
           </div>
           <p>Compare the smiles and the towers. These two files differ. A cleaner may group them as similar, but both could be worth keeping. <a href="../find-similar-photos-iphone/#family-check">Check which shots are selected before deleting</a>.</p>
-          <p>Now compare <strong>pm-dog.jpg</strong> and <strong>pm-dog-copy.jpg</strong> in Files. Their SHA-256 checksums match. Try <a href="../find-duplicate-photos-external-drive-mac/#which-match">a Mac folder scan</a> or import the second file on iPhone and grant the same photo access. Photos may skip a duplicate at import. Check that you actually have two copies before evaluating a cleanup app.</p>
-          <p>These are known file relationships. Grouping depends on the app, import method and version. You can finish the comparison without deleting anything.</p>
+          <p>Now compare <a href="pm-dog.jpg">pm-dog.jpg</a> and <strong>pm-dog-copy.jpg</strong> from the ZIP in Files. Their SHA-256 checksums match. Try <a href="../find-duplicate-photos-external-drive-mac/#which-match">a Mac folder scan</a> or import the second file on iPhone and grant the same photo access. Photos may skip a duplicate at import. Check that you actually have two copies before evaluating a cleanup app.</p>
+          <p><a href="../../photo-cleaner/#what-to-keep">Decide which photos to keep</a> after checking the files. These are known file relationships. Grouping depends on the app, import method and version. You can finish the comparison without deleting anything.</p>
         </section>
         <section id="video">
           <h2>Can it find the second a sign appears?</h2>

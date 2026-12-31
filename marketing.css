@@ -425,3 +425,14 @@ summary {
   .test-results { font-size: .875rem; }
   .test-results th:first-child { width: 40%; }
 }
+
+.sample-proof { margin: 1.5rem 0; }
+.sample-proof img { display: block; width: 100%; border-radius: 1rem; }
+.sample-proof figcaption { margin-top: .65rem; font-size: .95rem; }
+.test-results ol { margin: 0; padding-inline-start: 1.4em; }
+.test-results tr:target { background: #e1f2e7; }
+.test-results tr:target th { box-shadow: inset .2rem 0 #236550; padding-left: .6rem; }
+@media (prefers-color-scheme: dark) {
+  .test-results tr:target { background: #23483c; }
+  .test-results tr:target th { box-shadow: inset .2rem 0 #8be5be; }
+}

@@ -5,6 +5,7 @@ from urllib.parse import parse_qs, urljoin, urlsplit, urldefrag
 from xml.etree import ElementTree
 import argparse
 import csv
+from datetime import date
 import hashlib
 import io
 import json
@@ -95,9 +96,18 @@ def check_samples():
     with (folder / 'search-results.csv').open() as f:
         results = list(csv.DictReader(f))
     assert len(results) == 9
+    # A direct link to any query must show the same ranking and confidence as the CSV.
     for row in results:
-        assert row['query'] in markup and row['rank_1'] in manifest, row
-        assert all(row[k] in manifest for k in ('rank_2', 'rank_3') if row[k]), row
+        anchor = row['query'].replace(' ', '-')
+        recorded = markup.split(f'<tr id="{anchor}">')
+        assert len(recorded) == 2, anchor
+        record = recorded[1].split('</tr>')[0]
+        assert f'href="#{anchor}">{row["query"]}</a>' in record, anchor
+        label = {'match': 'Match', 'closest': 'Closest only'}[row['fit']]
+        assert f'<td>{label}</td>' in record, anchor
+        ranked = [row[key] for key in ('rank_1', 'rank_2', 'rank_3') if row[key]]
+        assert ranked and all(name in manifest for name in ranked), row
+        assert re.findall(r'href="([^"]+\.jpg)"', record) == ranked, row
 
 
 def check_review_kit(write=False):
@@ -160,6 +170,15 @@ def check(write_text_sitemap=False, write_review_kit=False):
     pages = [item.findtext(ns + 'loc') for item in root.findall(ns + 'url')]
     assert len(set(pages)) == len(pages) and set(ALTERNATES.values()) <= set(pages)
     assert GROUPS.keys() <= set(pages)
+    image_ns = '{http://www.google.com/schemas/sitemap-image/1.1}'
+    sitemap_images = {}
+    for entry in root.findall(ns + 'url'):
+        url = entry.findtext(ns + 'loc')
+        date.fromisoformat(entry.findtext(ns + 'lastmod'))
+        images = [img.findtext(image_ns + 'loc') for img in entry.findall(image_ns + 'image')]
+        assert len(images) == len(set(images)), url
+        assert all(image and image.startswith(BASE) for image in images), url
+        sitemap_images[url] = set(images)
     paths, campaigns, anchors, references = {}, {}, {}, []
     links = 0
     for url in pages:
@@ -189,6 +208,7 @@ def check(write_text_sitemap=False, write_review_kit=False):
         anchors[url] = page.ids
         references.extend((url, urljoin(url, dest), frag) for dest, frag in page.fragments)
         paths[url] = {urljoin(url, dest) for dest in page.links}
+        assert sitemap_images[url] <= {urljoin(url, src) for src in page.images}, url
         for image in page.images:
             target = urljoin(url, image)
             if target.startswith(BASE):
