@@ -1,0 +1,48 @@
+.moment {
+  margin: 1.5rem auto;
+  padding: clamp(.75rem, 2vw, 1.5rem);
+  border-radius: 1.25rem;
+  background: #e7eee8;
+  color: #192d29;
+}
+.moment video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 32rem;
+  aspect-ratio: 4/3;
+  margin: 0 auto;
+  background: #192d29;
+  border-radius: .75rem;
+}
+.moment figcaption { margin-top: 1rem; color: inherit; text-align: left; font-size: 1rem; }
+.moment .ticks:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin: 0 0 .75rem;
+}
+.ticks button, #play-sample {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  border-radius: .7rem;
+  min-height: 46px;
+  border: 1px solid #708980;
+  padding: .45em;
+  background: #fcfffc;
+}
+.ticks button[aria-current="true"] { color: white; background: #126251; border-color: #126251; }
+.ticks button:focus-visible, #play-sample:focus-visible { outline: 3px solid #995100; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  .moment { color: #e4f2ea; background: #1a342e; }
+  .ticks button, #play-sample { background: #172823; border-color: #7b9c90; }
+  .ticks button[aria-current="true"] { color: #102820; background: #99e2c4; border-color: #99e2c4; }
+  .ticks button:focus-visible, #play-sample:focus-visible { outline-color: #ffcf8d; }
+}
+#play-sample { width: 100%; margin: 0 0 .5rem; }
+@media (max-width: 22rem) {
+  .moment .ticks:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
