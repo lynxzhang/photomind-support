@@ -1,4 +1,4 @@
-PhotoMind review kit | December 29, 2026
+PhotoMind review kit | December 31, 2026
 Prepared by Xiang Zhang, the developer of PhotoMind. For independent testing.
 App Store ID 6813139494
 https://apps.apple.com/us/app/photomind-photo-cleaner/id6813139494
@@ -6,7 +6,12 @@ https://lynxzhang.github.io/photomind-support/press/
 
 Start with your own observations
 -------------------------------
-Open comparison.csv in a spreadsheet and work on a copy. Use one copy per
+For a short test, open field-notes.html in a desktop browser. It works
+offline. Expand the form to record three searches. Save your observations
+as a CSV for each app before closing or reloading the page. No real photos,
+uploads or account are required for this worksheet.
+
+For the full test, open comparison.csv and work on a copy. Use one copy per
 app and device. Record app version, OS, access and whether originals are
 local. Mark unsupported or unavailable tasks separately from failed tests.
 Choose your favorite of the two sandcastle pictures before asking any app.
@@ -33,6 +38,15 @@ No deletion is needed. Do not use personal media for these checks.
    require changing your primary library or iCloud settings.
 6. Keep your own results before opening developer-data/. Report misses as
    well as hits. The last two worksheet rows are optional workflow tests.
+
+Optional language check
+-----------------------
+For each language, replace the first three inputs on a new copy of
+comparison.csv. Record the interface language and exact words in your notes.
+Deutsch: ein blaues Boot im Sand / ein Boot am Wasser / schneebedeckte Berge
+Français: un bateau bleu sur le sable / un bateau au bord de l’eau /
+des montagnes enneigées
+These prompts have no developer scores.
 
 What is included
 ----------------
